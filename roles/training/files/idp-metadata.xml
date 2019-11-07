@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EntityDescriptor
+        xmlns="urn:oasis:names:tc:SAML:2.0:metadata"
+        xmlns:ds="http://www.w3.org/2000/09/xmldsig#"
+        xmlns:shibmd="urn:mace:shibboleth:metadata:1.0"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:mdui="urn:oasis:names:tc:SAML:metadata:ui"
+        xmlns:remd="http://refeds.org/metadata"
+        entityID="https://login.comanage.incommon.training/idp/shibboleth">
+
+    <IDPSSODescriptor protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol">
+
+        <Extensions>
+            <shibmd:Scope regexp="false">comanage.incommon.training</shibmd:Scope>
+            <mdui:UIInfo>
+                <mdui:DisplayName xml:lang="en">COmanage Training Login</mdui:DisplayName>
+            </mdui:UIInfo>
+        </Extensions>
+
+        <KeyDescriptor use="signing">
+            <ds:KeyInfo>
+                <ds:X509Data>
+                    <ds:X509Certificate>
+MIIEbTCCAtWgAwIBAgIULKreZOvFFiKQgsjeINP5wieDXLYwDQYJKoZIhvcNAQEL
+BQAwKzEpMCcGA1UEAxMgbG9naW4uY29tYW5hZ2UuaW5jb21tb24udHJhaW5pbmcw
+HhcNMTkxMTA3MTE0ODU3WhcNMjkxMTA0MTE0ODU3WjArMSkwJwYDVQQDEyBsb2dp
+bi5jb21hbmFnZS5pbmNvbW1vbi50cmFpbmluZzCCAaIwDQYJKoZIhvcNAQEBBQAD
+ggGPADCCAYoCggGBAMtiOuuMqApzFCrD1pg8fiSrK2ndJqmH25iAR9+k5lqdTkV0
+5Wio0vWGQSgVSS/Rc0yNTWvfyNpYo4EncH1FhhgwvwBMphk7dbR+xaOI/AA3QBob
+Ax1jP1BjTAf7N+JXKkkg8PCsDZroOhRfTG8DM8e4c6QY5rqHh3NY0fqCIUVCunRz
+3MbkVRuvHiIodgpWat5f2DKBs2iEFq2GANgyoL/Tr5dFBHjBpwBYX7K5WVTN7IiP
+0AwxOFdT0za/QE+JUt3Nvk3/f411bl58PHj3sGUb43mxSa3208mXQ2LlvHlTg34x
+oYcXtDqwEMKV91G24P9gJCBBxbQ1a/YoIAJcs1y3bZci2HEMn7lHM1BdxqimCfNY
+rM29JIuy7VB2OjMnqfCS7jWJQOgKkq0P95DHFP1iMHniZeWBHWpScR3I7yaCzcDT
+bsFMoFteQmtzLW3uDf9mk9fcXIOzjHULwlE+X/m4WCahAvdwoC3loW7sUyTRNZJo
+o8C8d9f9AbuQ3/R5jQIDAQABo4GIMIGFMGQGA1UdEQRdMFuCIGxvZ2luLmNvbWFu
+YWdlLmluY29tbW9uLnRyYWluaW5nhjdodHRwczovL2xvZ2luLmNvbWFuYWdlLmlu
+Y29tbW9uLnRyYWluaW5nL2lkcC9zaGliYm9sZXRoMB0GA1UdDgQWBBTP/FFsblKv
+7iIAJsUHdbVRZcm/yTANBgkqhkiG9w0BAQsFAAOCAYEAi5Kf8EFjjxlHWDhrCWAj
+N5sx6AWi1QNxHbDahNuD6sFEKMVQwugHsYjJmjN+NeuzowG4a/1QlTxX+m8jpqKs
+8i8+/h6sJI+IkaLS9ITVluZO6haemVwvOlWPjKX3558c3BVlAqu4Pgxe4NXgAai1
+zn9KXfch55L3de/6w4purxavYdRH16aVlJzeZ9Zzd5i+C3MH0fQUmjFsFrbRkH6u
+LqbW9MOSbZeeKV5zxB14NzOLYE6RbuHzdnDKZEDWcyG/N41IZtLHZ/Qzi/9hk47o
+MM+0NZQtxCyfw8WAIn/MmzDm0EluW64SJwZNljnBiFelB8eNKNAsFaC6l/v2YYuZ
+7n/uFssZPh5EXRn4kNqL2so7i+XbXzyU4oV2nmDwdE94EuD6hU0AWLY2+ew8r/T5
+9UTTnZ/SThQEyqUufOIxzJIh9aMdCi3O6XD7RMqei9HKlh1LvSiq97l1byZIeIK4
+tWc0EHubiXGtYVs77EhA7wLWh8S6rv2dHCF3PZiYmRjT
+                    </ds:X509Certificate>
+                </ds:X509Data>
+            </ds:KeyInfo>
+        </KeyDescriptor>
+        
+        <SingleSignOnService
+                Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
+                Location="https://login.comanage.incommon.training/idp/profile/SAML2/Redirect/SSO"/>
+    </IDPSSODescriptor>
+
+    <Organization>
+        <OrganizationName xml:lang="en">InCommon COmanage Training</OrganizationName>
+        <OrganizationDisplayName xml:lang="en">InCommon Comanage Training</OrganizationDisplayName>
+        <OrganizationURL xml:lang="en">https://incommon.org</OrganizationURL>
+    </Organization>
+    <ContactPerson contactType="support">
+        <GivenName>Internet2 Technical Services Group</GivenName>
+        <EmailAddress>techsupport@internet2.edu</EmailAddress>
+    </ContactPerson>
+    <ContactPerson contactType="administrative">
+        <GivenName>InCommon Administration</GivenName>
+        <EmailAddress>admin@incommon.org</EmailAddress>
+    </ContactPerson>
+    <ContactPerson contactType="technical">
+        <GivenName>InCommon Operations</GivenName>
+        <EmailAddress>admin@incommon.org</EmailAddress>
+    </ContactPerson>
+    <ContactPerson contactType="other" remd:contactType="http://refeds.org/metadata/contactType/security">
+        <GivenName>Internet2 Technical Services Group</GivenName>
+        <EmailAddress>techsupport@internet2.edu</EmailAddress>
+    </ContactPerson>
+    
+</EntityDescriptor>

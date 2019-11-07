@@ -1,0 +1,11 @@
+---
+- hosts: tag_comanage_training_True
+  become: yes
+  gather_facts: True
+  strategy: free
+
+  tasks:
+
+    - name: Set FQDN for node
+      command: "hostnamectl set-hostname {{ ec2_tag_private_fqdn }}"
+      when: ansible_facts['nodename'] != ec2_tag_private_fqdn 

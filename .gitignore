@@ -1,0 +1,9 @@
+AWS-Trng-1.pem
+bin
+include
+lib
+share
+ssh_config
+ssh_mux*
+ec2.py
+.*.swp

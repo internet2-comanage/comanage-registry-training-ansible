@@ -1,0 +1,155 @@
+dn: o=Training,dc=comanage,dc=incommon,dc=training
+changetype: add
+objectclass: dcObject
+objectclass: organization
+dc: comanage
+o: Training
+
+dn: ou=system,o=Training,dc=comanage,dc=incommon,dc=training
+changetype: add
+objectClass: organizationalUnit
+ou: system
+
+dn: uid=idp_user,ou=system,o=Training,dc=comanage,dc=incommon,dc=training
+changetype: add
+objectClass: account
+objectClass: simpleSecurityObject
+uid: idp_user
+description: IdP user for Training
+userPassword: {CRYPT}$6$rounds=5000$N2pgShkatLTpwCWg$23WA6pNtEIjosaF/avflqlKhQTuyE6VphopmiATN2P/E2MvviLlqOGBfzQk7ie0ZWME.cW9hj9ACKS.fzddVr1
+
+dn: ou=people,o=Training,dc=comanage,dc=incommon,dc=training
+changetype: add
+objectClass: organizationalUnit
+ou: people
+
+dn: employeeNumber=1000,ou=people,o=Training,dc=comanage,dc=incommon,dc=training
+changetype: add
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+employeeNumber: 1000
+givenName: Phil
+sn: Hines
+cn: Phil Hines
+uid: phil.hines
+mail: phil.hines@mailinator.com
+userPassword: {CRYPT}$6$rounds=5000$RMNH6IpoChSTxPzx$r9c67vaf.vP7HExQTFeR.7kioNEWU5/BiJHfs/.3xjcYmJ9R594IIRpey.IyENS5iBdTnpfBOvOYqS/cCM/8.0
+
+dn: employeeNumber=1001,ou=people,o=Training,dc=comanage,dc=incommon,dc=training
+changetype: add
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+employeeNumber: 1001
+givenName: Cinda
+sn: Causar
+cn: Cinda Causar
+uid: cinda.causar
+mail: cinda.causar@mailinator.com
+userPassword: {CRYPT}$6$rounds=5000$RMNH6IpoChSTxPzx$r9c67vaf.vP7HExQTFeR.7kioNEWU5/BiJHfs/.3xjcYmJ9R594IIRpey.IyENS5iBdTnpfBOvOYqS/cCM/8.0
+
+dn: employeeNumber=1002,ou=people,o=Training,dc=comanage,dc=incommon,dc=training
+changetype: add
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+employeeNumber: 1002
+givenName: David
+sn: Fair
+cn: David Fair
+uid: david.fair
+mail: david.fair@mailinator.com
+userPassword: {CRYPT}$6$rounds=5000$RMNH6IpoChSTxPzx$r9c67vaf.vP7HExQTFeR.7kioNEWU5/BiJHfs/.3xjcYmJ9R594IIRpey.IyENS5iBdTnpfBOvOYqS/cCM/8.0
+
+dn: employeeNumber=1003,ou=people,o=Training,dc=comanage,dc=incommon,dc=training
+changetype: add
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+employeeNumber: 1003
+givenName: Rose
+sn: Martinez
+cn: Rose Martinez
+uid: rose.martinez
+mail: rose.martinez@mailinator.com
+userPassword: {CRYPT}$6$rounds=5000$RMNH6IpoChSTxPzx$r9c67vaf.vP7HExQTFeR.7kioNEWU5/BiJHfs/.3xjcYmJ9R594IIRpey.IyENS5iBdTnpfBOvOYqS/cCM/8.0
+
+dn: employeeNumber=1004,ou=people,o=Training,dc=comanage,dc=incommon,dc=training
+changetype: add
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+employeeNumber: 1004
+givenName: Charlene
+sn: Melton
+cn: Charlene Melton
+uid: charlene.melton
+mail: charlene.melton@mailinator.com
+userPassword: {CRYPT}$6$rounds=5000$RMNH6IpoChSTxPzx$r9c67vaf.vP7HExQTFeR.7kioNEWU5/BiJHfs/.3xjcYmJ9R594IIRpey.IyENS5iBdTnpfBOvOYqS/cCM/8.0
+
+dn: employeeNumber=1005,ou=people,o=Training,dc=comanage,dc=incommon,dc=training
+changetype: add
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+employeeNumber: 1005
+givenName: Brenda
+sn: Messer
+cn: Brenda Messer
+uid: brenda.messer
+mail: brenda.messer@mailinator.com
+userPassword: {CRYPT}$6$rounds=5000$RMNH6IpoChSTxPzx$r9c67vaf.vP7HExQTFeR.7kioNEWU5/BiJHfs/.3xjcYmJ9R594IIRpey.IyENS5iBdTnpfBOvOYqS/cCM/8.0
+
+dn: employeeNumber=1006,ou=people,o=Training,dc=comanage,dc=incommon,dc=training
+changetype: add
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+employeeNumber: 1006
+givenName: Carol
+sn: Pak
+cn: Carol Pak
+uid: carol.pak
+mail: carol.pak@mailinator.com
+userPassword: {CRYPT}$6$rounds=5000$RMNH6IpoChSTxPzx$r9c67vaf.vP7HExQTFeR.7kioNEWU5/BiJHfs/.3xjcYmJ9R594IIRpey.IyENS5iBdTnpfBOvOYqS/cCM/8.0
+
+dn: employeeNumber=1007,ou=people,o=Training,dc=comanage,dc=incommon,dc=training
+changetype: add
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+employeeNumber: 1007
+givenName: Kim
+sn: Soto
+cn: Kim Soto
+uid: kim.soto
+mail: kim.soto@mailinator.com
+userPassword: {CRYPT}$6$rounds=5000$RMNH6IpoChSTxPzx$r9c67vaf.vP7HExQTFeR.7kioNEWU5/BiJHfs/.3xjcYmJ9R594IIRpey.IyENS5iBdTnpfBOvOYqS/cCM/8.0
+
+dn: employeeNumber=1008,ou=people,o=Training,dc=comanage,dc=incommon,dc=training
+changetype: add
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+employeeNumber: 1008
+givenName: Jolie
+sn: Rodriguez
+cn: Jolie Rodriguez
+uid: jolie.rodriguez
+mail: jolie.rodriguez@mailinator.com
+userPassword: {CRYPT}$6$rounds=5000$RMNH6IpoChSTxPzx$r9c67vaf.vP7HExQTFeR.7kioNEWU5/BiJHfs/.3xjcYmJ9R594IIRpey.IyENS5iBdTnpfBOvOYqS/cCM/8.0
+
+dn: employeeNumber=1009,ou=people,o=Training,dc=comanage,dc=incommon,dc=training
+changetype: add
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+employeeNumber: 1009
+givenName: Carla
+sn: Woo
+cn: Carla Woo
+uid: carla.woo
+mail: carla.woo@mailinator.com
+userPassword: {CRYPT}$6$rounds=5000$RMNH6IpoChSTxPzx$r9c67vaf.vP7HExQTFeR.7kioNEWU5/BiJHfs/.3xjcYmJ9R594IIRpey.IyENS5iBdTnpfBOvOYqS/cCM/8.0
+

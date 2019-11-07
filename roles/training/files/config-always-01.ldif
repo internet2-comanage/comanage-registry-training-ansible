@@ -1,0 +1,29 @@
+dn: o=Training,dc=comanage,dc=incommon,dc=training
+changetype: add
+objectclass: dcObject
+objectclass: organization
+dc: comanage
+o: Training
+
+dn: ou=system,o=Training,dc=comanage,dc=incommon,dc=training
+changetype: add
+objectClass: organizationalUnit
+ou: system
+
+dn: uid=registry_user,ou=system,o=Training,dc=comanage,dc=incommon,dc=training
+changetype: add
+objectClass: account
+objectClass: simpleSecurityObject
+uid: registry_user
+description: COmanage Registry user
+userPassword: {CRYPT}$6$rounds=5000$RMNH6IpoChSTxPzx$r9c67vaf.vP7HExQTFeR.7kioNEWU5/BiJHfs/.3xjcYmJ9R594IIRpey.IyENS5iBdTnpfBOvOYqS/cCM/8.0
+
+dn: ou=people,o=Training,dc=comanage,dc=incommon,dc=training
+changetype: add
+objectClass: organizationalUnit
+ou: people
+
+dn: ou=groups,o=Training,dc=comanage,dc=incommon,dc=training
+changetype: add
+objectClass: organizationalUnit
+ou: groups

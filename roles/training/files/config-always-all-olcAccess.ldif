@@ -1,0 +1,7 @@
+dn: olcDatabase={2}mdb,cn=config
+changetype: modify
+replace: olcAccess
+olcAccess: {0}to dn.base="cn=admin,dc=comanage,dc=incommon,dc=training" by sockname.regex=/var/run/slapd/ldapi auth by users none by * none
+olcAccess: {1}to dn.base="uid=registry_user,ou=system,o=Training,dc=comanage,dc=incommon,dc=training" by self auth by anonymous auth by * none
+olcAccess: {2}to dn.subtree="o=Training,dc=comanage,dc=incommon,dc=training" by dn="uid=registry_user,ou=system,o=Training,dc=comanage,dc=incommon,dc=training" write by self auth by anonymous auth by * none
+olcAccess: {3}to * by * none

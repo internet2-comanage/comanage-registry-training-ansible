@@ -1,0 +1,11 @@
+---
+  - name: reload systemd
+    command: systemctl daemon-reload
+  - name: reload docker
+    systemd:
+      name: docker
+      state: reloaded
+  - name: reload systemd-journald
+    systemd:
+      name: systemd-journald
+      state: restarted

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EntitiesDescriptor 
+    xmlns="urn:oasis:names:tc:SAML:2.0:metadata" 
+    xmlns:ds="http://www.w3.org/2000/09/xmldsig#" 
+    xmlns:shibmd="urn:mace:shibboleth:metadata:1.0" 
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xmlns:mdui="urn:oasis:names:tc:SAML:metadata:ui" 
+    xmlns:idpdisc="urn:oasis:names:tc:SAML:profiles:SSO:idp-discovery-protocol" 
+    xmlns:remd="http://refeds.org/metadata"
+    xsi:schemaLocation="urn:oasis:names:tc:SAML:2.0:metadata 
+        sstc-saml-schema-metadata-2.0.xsd 
+        urn:mace:shibboleth:metadata:1.0 
+        shibboleth-metadata-1.0.xsd 
+        http://www.w3.org/2000/09/xmldsig# 
+        xmldsig-core-schema.xsd">
+
+    <EntityDescriptor entityID="https://registry.comanage.incommon.training/sp/shibboleth">
+        <SPSSODescriptor protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol">
+
+            <Extensions>
+              <mdui:UIInfo xmlns:mdui="urn:oasis:names:tc:SAML:metadata:ui">
+                <mdui:DisplayName xml:lang="en">COmanange Registry InCommon Training</mdui:DisplayName>
+                <mdui:Description xml:lang="en">COmanage Registry InCommon Training</mdui:Description>
+              </mdui:UIInfo>
+            </Extensions>
+
+            <KeyDescriptor>
+                <ds:KeyInfo>
+                    <ds:X509Data>
+                        <ds:X509Certificate>
+MIIEeTCCAuGgAwIBAgIUSw2abU/5sbXqeomeVFrY16p6o/owDQYJKoZIhvcNAQEL
+BQAwLjEsMCoGA1UEAxMjcmVnaXN0cnkuY29tYW5hZ2UuaW5jb21tb24udHJhaW5p
+bmcwHhcNMTkxMTA3MTI0OTE5WhcNMjkxMTA0MTI0OTE5WjAuMSwwKgYDVQQDEyNy
+ZWdpc3RyeS5jb21hbmFnZS5pbmNvbW1vbi50cmFpbmluZzCCAaIwDQYJKoZIhvcN
+AQEBBQADggGPADCCAYoCggGBALrfZW6jBlijGZPNBodKxCqcaYfBinXbtJ+ssAYZ
+7CNpaoc5KFfQTzfrfyhJqImCMsrnu5Yx8zJMm0i8SzgdckWnd7/qQw6PwDEmOsOw
+x5bYRASMJz0K9iQM66EFWpTcYjuATpn7D3Scgj6bquFSw36pg14UiBhWRljHCe1a
+6RpVSRt+rVChZtbJwoqNR66dYJL3FxaTqjTm9dA1xS3rC2KpwRZF15mHzrLxT2gd
+3VLWlG70n1Xi+PcP3xFt/r4h+ZFGF+R0rOMp3YYpoHnYNJbR9VKwdsN6vfYp5UMZ
+XsBheniCr/JpKzzike+Ailp+sIqcZv2cTPNqbkTrP184lrL2seW9yl16htpJoW+e
+30UCu3RDMvsqH/rH4a5UBK37BoSISY5T4qwYU6yKfu9yL52CiWBrG2PlwZSk/dMF
+JZBV0pgb0m1Ftgd7pvYRzEKBEKtJksD/r6dZ4T4MxRtovHXfA4bqx7leoaqnOMTf
+KGGBQPvd75svPH5qwJ4X13OF+wIDAQABo4GOMIGLMGoGA1UdEQRjMGGCI3JlZ2lz
+dHJ5LmNvbWFuYWdlLmluY29tbW9uLnRyYWluaW5nhjpodHRwczovL3JlZ2lzdHJ5
+LmNvbWFuYWdlLmluY29tbW9uLnRyYWluaW5nL2lkcC9zaGliYm9sZXRoMB0GA1Ud
+DgQWBBQz33LUyesyD7f0x74z5XEfaLnsajANBgkqhkiG9w0BAQsFAAOCAYEAhc5U
+AZRJioScG3gTyOmej4p6GQPcn9Tchb1ktTBc9CLsop0E7bWwhc9kzEsVkrdvGiFx
++I+plxnNjw/I/fNflxVj+phiCCYo5ozwXCCjtz7JFvKSb1UBpagudAky9UonNZoZ
+ovPmtrJsRVcnsqJVji1jdyFrQrgMfb/cQiJcw+lrlZvNO0+cG3+VSQuc5NOBwigw
+HjB0OSoLMLtTs6depQCCrqYh18y9NiY+4H20AWpXVS1ATPof2AvHQEsizSeNQ9rB
+3m7vDUd7ZSY2Y2+YIbUwLxDk1yXwH1X2/q6m+XwfZc4y5aXaWTmyAYAiyTPjDp16
+Ex6ibXPpyTNy1Qq+h1k0fNeMsuDx8rTfrSgaROdXzTAysOz3bLb2g0+u0gUK5rwM
+E+M/1FURO5+w6Q0wIjoraFRnfrBrIKCozNssAvbClcwHuiFuNX8hUmGBnbs7i6KX
+60kXmGfISTW8E58ouQGmz4yrjI+9WUlstak4hWLSL9LOwPLGGCLmvwDkgVPQ
+                        </ds:X509Certificate>
+                    </ds:X509Data>
+                </ds:KeyInfo>
+            </KeyDescriptor>
+
+{% for myindex in range(1, lookup('vars', 'training_node_count') + 1, 1) | list %}
+            <AssertionConsumerService 
+                Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" 
+                Location="https://registry{{ myindex }}.comanage.incommon.training/Shibboleth.sso/SAML2/POST" 
+                index="{{ myindex }}"/>
+{% endfor %}
+
+        </SPSSODescriptor>
+
+        <Organization>
+            <OrganizationName xml:lang="en">InCommon COmanage Training</OrganizationName>
+            <OrganizationDisplayName xml:lang="en">InCommon Comanage Training</OrganizationDisplayName>
+            <OrganizationURL xml:lang="en">https://incommon.org</OrganizationURL>
+        </Organization>
+        <ContactPerson contactType="support">
+            <GivenName>Internet2 Technical Services Group</GivenName>
+            <EmailAddress>techsupport@internet2.edu</EmailAddress>
+        </ContactPerson>
+        <ContactPerson contactType="administrative">
+            <GivenName>InCommon Administration</GivenName>
+            <EmailAddress>admin@incommon.org</EmailAddress>
+        </ContactPerson>
+        <ContactPerson contactType="technical">
+            <GivenName>InCommon Operations</GivenName>
+            <EmailAddress>admin@incommon.org</EmailAddress>
+        </ContactPerson>
+        <ContactPerson contactType="other" remd:contactType="http://refeds.org/metadata/contactType/security">
+            <GivenName>Internet2 Technical Services Group</GivenName>
+            <EmailAddress>techsupport@internet2.edu</EmailAddress>
+        </ContactPerson>
+    </EntityDescriptor>
+
+</EntitiesDescriptor>

@@ -1,0 +1,127 @@
+---
+  - name: Add training user to Docker group
+    user:
+      name: training
+      groups: docker
+      append: yes
+
+  - name: Add training user to wheel group
+    user:
+      name: training
+      groups: wheel
+      append: yes
+
+  - name: Install convenience packages
+    yum:
+      name:
+        - emacs
+        - nano
+      state: present
+
+  - name: import global variables
+    include_vars:
+      file: "vars/global.yml"
+
+  - name: Create volume mount point directories
+    file:
+      path: "{{ item }}"
+      state: directory
+      mode: '0755'
+    loop:
+      - /srv/docker/srv/comanage-registry/local
+      - /srv/docker/var/lib/ldap
+      - /srv/docker/var/lib/mysql
+      - /srv/docker/etc/ldap/slapd.d
+      - /srv/docker/etc/shibboleth
+      - /srv/docker/etc/apache2/sites-available
+      - /srv/docker/ldif
+
+  - name: Copy service stack file
+    copy:
+      src: comanage-registry-stack.yml
+      dest: /home/training/comanage-registry-stack.yml
+      owner: training
+      group: training
+      mode: '0644'
+
+  - name: Copy structure LDIF input file
+    copy:
+      src: config-always-01.ldif
+      dest: /srv/docker/ldif/config-always-01.ldif
+      owner: root
+      group: root
+      mode: '0644'
+
+  - name: Copy olcAccess LDIF input file
+    copy:
+      src: config-always-all-olcAccess.ldif
+      dest: /srv/docker/ldif/config-always-all-olcAccess.ldif
+      owner: root
+      group: root
+      mode: '0644'
+
+  - name: Create secret olc_root_pw
+    docker_secret:
+      name: olc_root_pw
+      data: "{{ olc_root_pw }}"
+      state: present
+
+  - name: Create secret olc_root_dn_password
+    docker_secret:
+      name: olc_root_dn_password
+      data: "{{ olc_root_dn_password }}"
+      state: present
+
+  - name: Create secret comanage_registry_email_account_password
+    docker_secret:
+      name: comanage_registry_email_account_password
+      data: "{{ comanage_registry_email_account_password }}"
+      state: present
+
+  - name: Create secret shibboleth_sp_encrypt_cert
+    docker_secret:
+      name: shibboleth_sp_encrypt_cert
+      data: "{{ shibboleth_sp_encrypt_cert }}"
+      state: present
+
+  - name: Create secret shibboleth_sp_encrypt_privkey
+    docker_secret:
+      name: shibboleth_sp_encrypt_privkey
+      data: "{{ shibboleth_sp_encrypt_privkey }}"
+      state: present
+
+  - name: Create secret shibboleth_sp_signing_cert
+    docker_secret:
+      name: shibboleth_sp_signing_cert
+      data: "{{ shibboleth_sp_signing_cert }}"
+      state: present
+
+  - name: Create secret shibboleth_sp_signing_privkey
+    docker_secret:
+      name: shibboleth_sp_signing_privkey
+      data: "{{ shibboleth_sp_signing_privkey }}"
+      state: present
+
+  - name: Copy Shibboleth SP configuration files
+    copy:
+      src: "{{ item }}"
+      dest: "/srv/docker/etc/shibboleth/{{ item }}"
+      owner: root
+      group: root
+      mode: '0644'
+    loop:
+      - shibboleth2.xml
+      - attribute-map.xml
+      - idp-metadata.xml
+
+  - name: Copy Apache configuration file
+    template:
+      src: 000-comanage.conf
+      dest: /srv/docker/etc/apache2/sites-available/000-comanage.conf
+      owner: root
+      group: root
+      mode: '0644'
+
+
+
+

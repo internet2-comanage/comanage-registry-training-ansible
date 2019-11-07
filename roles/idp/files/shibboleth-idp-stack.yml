@@ -1,0 +1,63 @@
+version: '3.7'
+
+services:
+    shibboleth-idp:
+        image: tier/shib-idp:3.4.6_20191002
+        volumes:
+            - /srv/docker/usr/local/tomcat/conf/server.xml:/usr/local/tomcat/conf/server.xml
+            - /srv/docker/opt/shibboleth-idp/conf/idp.properties:/opt/shibboleth-idp/conf/idp.properties
+            - /srv/docker/opt/shibboleth-idp/conf/ldap.properties:/opt/shibboleth-idp/conf/ldap.properties
+            - /srv/docker/opt/shibboleth-idp/conf/attribute-filter.xml:/opt/shibboleth-idp/conf/attribute-filter.xml
+            - /srv/docker/opt/shibboleth-idp/conf/attribute-resolver.xml:/opt/shibboleth-idp/conf/attribute-resolver.xml
+            - /srv/docker/opt/shibboleth-idp/conf/relying-party.xml:/opt/shibboleth-idp/conf/relying-party.xml
+            - /srv/docker/opt/shibboleth-idp/conf/metadata-providers.xml:/opt/shibboleth-idp/conf/metadata-providers.xml
+            - /srv/docker/opt/shibboleth-idp/credentials/idp-signing.key:/opt/shibboleth-idp/credentials/idp-signing.key
+            - /srv/docker/opt/shibboleth-idp/credentials/idp-signing.crt:/opt/shibboleth-idp/credentials/idp-signing.crt
+            - /srv/docker/opt/shibboleth-idp/credentials/idp-encryption.key:/opt/shibboleth-idp/credentials/idp-encryption.key
+            - /srv/docker/opt/shibboleth-idp/credentials/idp-encryption.crt:/opt/shibboleth-idp/credentials/idp-encryption.crt
+            - /srv/docker/opt/shibboleth-idp/credentials/sealer.jks:/opt/shibboleth-idp/credentials/sealer.jks
+            - /srv/docker/opt/shibboleth-idp/metadata/registry-metadata.xml:/opt/shibboleth-idp/metadata/registry-metadata.xml
+        # Sleep for 10 seconds to give time for LDAP to come up and then start the IdP.
+        entrypoint: 
+            - "/usr/bin/bash"
+            - "-c"
+            - "/usr/bin/sleep 10 && /usr/bin/startup.sh"
+        ports:
+            - "8080:8080"
+        healthcheck:
+            disable: true
+        deploy:
+            replicas: 1
+        logging:
+            driver: journald
+            options:
+                tag: "shibboleth-idp_{{.Name}}"
+
+    ldap:
+        image: sphericalcowgroup/comanage-registry-slapd:2
+        command: ["slapd", "-d", "256", "-h", "ldapi:/// ldap:///", "-u", "openldap", "-g", "openldap"]
+        volumes:
+            - /srv/docker/var/lib/ldap:/var/lib/ldap
+            - /srv/docker/etc/ldap/slapd.d:/etc/ldap/slapd.d
+            - /srv/docker/ldif/config-always-all-olcAccess.ldif:/ldif/config/olcAccess.ldif
+            - /srv/docker/ldif/config-always-01.ldif:/ldif/admin/01.ldif
+        environment:
+            - OLC_ROOT_PW_FILE=/run/secrets/olc_root_pw
+            - OLC_SUFFIX=dc=comanage,dc=incommon,dc=training
+            - OLC_ROOT_DN=cn=admin,dc=comanage,dc=incommon,dc=training
+            - OLC_ROOT_DN_PASSWORD_FILE=/run/secrets/olc_root_dn_password
+        secrets:
+            - olc_root_pw
+            - olc_root_dn_password
+        deploy:
+            replicas: 1
+        logging:
+            driver: journald
+            options:
+                tag: "ldap_{{.Name}}"
+          
+secrets:
+    olc_root_pw:
+        external: true
+    olc_root_dn_password:
+        external: true

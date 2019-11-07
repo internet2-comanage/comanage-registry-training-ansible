@@ -1,0 +1,101 @@
+---
+  - name: Configure journald for persistent storage
+    ini_file:
+      dest: /etc/systemd/journald.conf
+      section: Journal
+      option: Storage
+      value: Persistent
+      no_extra_spaces: yes
+    notify:
+      - reload systemd-journald
+
+  - name: Install docker-ce required/recommended packages
+    yum:
+      name:
+        - yum-utils
+        - device-mapper-persistent-data
+        - lvm2
+      state: present
+
+  # Off for (at minimum) preventing shibboleth unix domain socket creation
+  - name: Put SELinux in permissive mode, logging actions that would be blocked.
+    selinux:
+      policy: targeted
+      state: permissive
+
+  - name: Add Docker repo
+    get_url:
+      url: https://download.docker.com/linux/centos/docker-ce.repo
+      dest: /etc/yum.repos.d/docker-ce.repo
+    become: yes
+
+  - name: Install Docker
+    package:
+      name: docker-ce
+      state: present
+    become: yes
+
+  - name: Start Docker service
+    service:
+      name: docker
+      state: started
+      enabled: yes
+    become: yes
+
+  - name: Configure Docker daemon
+    copy:
+      src: daemon.json
+      dest: /etc/docker/daemon.json
+      owner: root
+      group: root
+      mode: 0644
+    notify:
+      - reload docker
+
+  - name: Make sure Docker is running
+    systemd:
+      name: docker
+      state: started
+      enabled: yes
+
+  - name: Add users to Docker group
+    user:
+      name: "{{ item }}"
+      groups: docker
+      append: yes
+    loop:
+      - skoranda
+      - pcaskey
+
+  - name: Install bash completion
+    yum:
+      name:
+        - bash-completion
+      state: present
+
+  - name: Configure bash completion for Docker
+    get_url:
+      url: https://raw.githubusercontent.com/docker/compose/1.24.1/contrib/completion/bash/docker-compose
+      dest: /etc/bash_completion.d/docker-compose
+      mode: '0644'
+
+  # Pip installed docker module in python is required for ansible docker_secret action
+  # on Centos 7
+  - name: Install epel on swarm node
+    yum:
+      name:
+        - epel-release
+      state: present
+
+  - name: Install pip on swarm node
+    yum:
+      name:
+        - python2-pip
+      state: present
+
+  - name: Pip install docker python module
+    command: pip install docker
+
+  - name: Initialize single node swarm
+    docker_swarm:
+      state: present

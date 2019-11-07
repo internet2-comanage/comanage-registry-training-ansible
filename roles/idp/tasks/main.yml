@@ -1,0 +1,166 @@
+---
+  - name: import global variables
+    include_vars:
+      file: "vars/global.yml"
+
+  - name: Create volume mount point directories
+    file:
+      path: "{{ item }}"
+      state: directory
+      mode: '0755'
+    loop:
+      - /srv/docker
+      - /srv/docker/usr
+      - /srv/docker/usr/local
+      - /srv/docker/usr/local/tomcat
+      - /srv/docker/usr/local/tomcat/conf
+      - /srv/docker/var
+      - /srv/docker/var/lib
+      - /srv/docker/var/lib/ldap
+      - /srv/docker/etc
+      - /srv/docker/etc/ldap
+      - /srv/docker/etc/ldap/slapd.d
+      - /srv/docker/ldif
+      - /srv/docker/opt/shibboleth-idp/conf
+      - /srv/docker/opt/shibboleth-idp/credentials
+      - /srv/docker/opt/shibboleth-idp/metadata
+
+  - name: Copy Tomcat server.xml file
+    copy:
+      src: server.xml
+      dest: /srv/docker/usr/local/tomcat/conf/server.xml
+      owner: root
+      group: root
+      mode: '0644'
+
+  - name: Copy service stack file
+    copy:
+      src: shibboleth-idp-stack.yml
+      dest: /opt/shibboleth-idp-stack.yml
+      owner: root
+      group: root
+      mode: '0644'
+
+  - name: Copy structure LDIF input file
+    copy:
+      src: config-always-01.ldif
+      dest: /srv/docker/ldif/config-always-01.ldif
+      owner: root
+      group: root
+      mode: '0644'
+
+  - name: Copy olcAccess LDIF input file
+    copy:
+      src: config-always-all-olcAccess.ldif
+      dest: /srv/docker/ldif/config-always-all-olcAccess.ldif
+      owner: root
+      group: root
+      mode: '0644'
+
+  - name: Create secret olc_root_pw
+    docker_secret:
+      name: olc_root_pw
+      data: "{{ olc_root_pw }}"
+      state: present
+
+  - name: Create secret olc_root_dn_password
+    docker_secret:
+      name: olc_root_dn_password
+      data: "{{ olc_root_dn_password }}"
+      state: present
+
+  - name: Copy IdP sealer key store
+    copy:
+      src: sealer.jks
+      dest: /srv/docker/opt/shibboleth-idp/credentials/sealer.jks
+      owner: root
+      group: root
+      mode: '0600'
+
+  - name: Copy IdP signing certificate
+    copy:
+      src: idp-signing.crt
+      dest: /srv/docker/opt/shibboleth-idp/credentials/idp-signing.crt
+      owner: root
+      group: root
+      mode: '0644'
+
+  - name: Copy IdP signing private key
+    copy:
+      src: idp-signing.key
+      dest: /srv/docker/opt/shibboleth-idp/credentials/idp-signing.key
+      owner: root
+      group: root
+      mode: '0600'
+
+  - name: Copy IdP encryption certificate
+    copy:
+      src: idp-encryption.crt
+      dest: /srv/docker/opt/shibboleth-idp/credentials/idp-encryption.crt
+      owner: root
+      group: root
+      mode: '0644'
+
+  - name: Copy IdP encryption private key
+    copy:
+      src: idp-encryption.key
+      dest: /srv/docker/opt/shibboleth-idp/credentials/idp-encryption.key
+      owner: root
+      group: root
+      mode: '0600'
+
+  - name: Copy idp.properties file
+    template:
+      src: idp.properties
+      dest: /srv/docker/opt/shibboleth-idp/conf/idp.properties
+      owner: root
+      group: root
+      mode: '0600'
+
+  - name: Copy ldap.properties file
+    template:
+      src: ldap.properties
+      dest: /srv/docker/opt/shibboleth-idp/conf/ldap.properties
+      owner: root
+      group: root
+      mode: '0600'
+
+  - name: Copy attribute-filter.xml
+    copy:
+      src: attribute-filter.xml
+      dest: /srv/docker/opt/shibboleth-idp/conf/attribute-filter.xml
+      owner: root
+      group: root
+      mode: '0644'
+
+  - name: Copy attribute-resolver.xml
+    copy:
+      src: attribute-resolver.xml
+      dest: /srv/docker/opt/shibboleth-idp/conf/attribute-resolver.xml
+      owner: root
+      group: root
+      mode: '0644'
+
+  - name: Copy relying-party.xml
+    copy:
+      src: relying-party.xml
+      dest: /srv/docker/opt/shibboleth-idp/conf/relying-party.xml
+      owner: root
+      group: root
+      mode: '0644'
+
+  - name: Copy metadata-providers.xml
+    copy:
+      src: metadata-providers.xml
+      dest: /srv/docker/opt/shibboleth-idp/conf/metadata-providers.xml
+      owner: root
+      group: root
+      mode: '0644'
+
+  - name: Copy registry-metadata.xml file
+    template:
+      src: registry-metadata.xml
+      dest: /srv/docker/opt/shibboleth-idp/metadata/registry-metadata.xml
+      owner: root
+      group: root
+      mode: '0644'

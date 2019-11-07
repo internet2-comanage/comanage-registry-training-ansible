@@ -1,0 +1,16 @@
+---
+  - name: Run yum update to get latest packages
+    yum:
+        name: '*'
+        state: latest
+
+  - name: Install convenience packages
+    yum:
+      name:
+        - bash-completion
+        - bind-utils
+        - screen
+        - vim
+      state: present
+
+  - include: users.yml
