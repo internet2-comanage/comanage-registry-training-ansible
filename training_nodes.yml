@@ -236,8 +236,11 @@
         overwrite: yes
         wait: no
       loop: "{{ training_nodes.results }}"
+
+    - name: Refresh inventory to pick up ec2 tags
+      meta: refresh_inventory
               
-- hosts: ssh_training_node_hosts
+- hosts: tag_role_comanage_registry
   become: yes
   gather_facts: True
   strategy: free
