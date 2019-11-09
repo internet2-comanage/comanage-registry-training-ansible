@@ -43,6 +43,9 @@
       owner: training
       group: training
       mode: '0644'
+      # Do not overwrite an existing file even if it has been
+      # modified.
+      force: no
 
   - name: Copy structure LDIF input file
     copy:
