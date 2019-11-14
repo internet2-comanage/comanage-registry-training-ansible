@@ -34,6 +34,7 @@
       - /srv/docker/etc/ldap/slapd.d
       - /srv/docker/etc/shibboleth
       - /srv/docker/etc/apache2/sites-available
+      - /srv/docker/etc/httpd/conf.d
       - /srv/docker/ldif
 
   - name: Copy service stack file

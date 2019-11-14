@@ -21,14 +21,13 @@ services:
                 tag: "mariadb-{{.Name}}"
 
     registry:
-        # Change this to TAP image when it is ready.
-        image: sphericalcowgroup/comanage-registry:hotfix-3.2.x-shibboleth-sp-4
+        image: tier/comanage:3.2.2-20191108
         volumes:
             - /srv/docker/srv/comanage-registry/local:/srv/comanage-registry/local
             - /srv/docker/etc/shibboleth/shibboleth2.xml:/etc/shibboleth/shibboleth2.xml
             - /srv/docker/etc/shibboleth/attribute-map.xml:/etc/shibboleth/attribute-map.xml
             - /srv/docker/etc/shibboleth/idp-metadata.xml:/etc/shibboleth/idp-metadata.xml
-            - /srv/docker/etc/apache2/sites-available/000-comanage.conf:/etc/apache2/sites-available/000-comanage.conf
+            - /srv/docker/etc/httpd/conf.d/000-comanage.conf:/etc/httpd/conf.d/000-comanage.conf
         environment:
             - COMANAGE_REGISTRY_ADMIN_GIVEN_NAME=
             - COMANAGE_REGISTRY_ADMIN_FAMILY_NAME=
