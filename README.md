@@ -67,11 +67,9 @@ cd comanage-registry-training-deployment
 virtualenv -p python3.7 ./
 source bin/activate
 pip install --upgrade pip
-pip install git+https://github.com/ansible/ansible.git@devel
+pip install ansible==2.9.6
 pip install boto
 pip install boto3
-wget https://raw.githubusercontent.com/ansible/ansible/devel/contrib/inventory/ec2.py
-chmod 755 ec2.py
 cp /path/to/AWS-Trng-1.pem .
 ```
 
@@ -79,12 +77,11 @@ Some ansible files are encrypted using `ansible-vault`. When running
 a playbook ansible needs to be able to find the password for the 
 vault.
 
-Create a file outside of the clone of this repository to hold
-the vault password, e.g.
+Create a file to hold the vault password, e.g.
 
 ```
-touch ~/.vault_pass.txt
-chmod 600 ~/.vault_pass.txt
+touch ./.vault_pass.txt
+chmod 600 ./.vault_pass.txt
 ```
 Find the vault password from and enter it into the file you just created.
 
@@ -96,21 +93,23 @@ to set up the environment:
 ```
 cd comanage-registry-training-deployment
 source bin/activate
+
+export ANSIBLE_CONFIG=`pwd`/ansible.cfg
+export ANSIBLE_INVENTORY=`pwd`/aws_ec2.yml
+export ANSIBLE_SSH_ARGS="-F `pwd`/ssh_config -C -o ControlMaster=auto -o ControlPersist=3600s"
+export ANSIBLE_VAULT_PASSWORD_FILE=`pwd`/.vault_pass.txt
+
 export AWS_ACCESS_KEY_ID='XXXXXXXX'
 export AWS_SECRET_ACCESS_KEY='XXXXXXXX'
-export ANSIBLE_VAULT_PASSWORD_FILE=~/.vault_pass.txt
 export AWS_REGION=us-west-2
-rm ./ssh_mux_*
-kill $SSH_AGENT_PID
-unset SSH_AUTH_SOCK
-eval `ssh-agent -s`
+
 ssh-add ./AWS-Trng-1.pem
 ```
 
 ## Configuration
 
 Most of the configurable details, including the number of training nodes to
-deploye, are set in the file
+deploy, are set in the file
 
 ```
 vars/global.yml
@@ -124,7 +123,7 @@ Review that file before running the playbook.
 To provision the infrastructure execute the playbook:
 
 ```
-ansible-playbook -i ./ec2.py comanage_registry_training.yml
+ansible-playbook comanage_registry_training.yml
 ```
 
 ## SSH Access
@@ -213,3 +212,18 @@ https://registry2.comanage.incommon.training
 ```
 
 for node 2, and so on.
+
+## Interference from existing SSH agent
+
+If you find that your existing SSH agent is interfering with the SSH connections
+used by ansible, it might help to start with a fresh agent when you begin your
+work for the say:
+
+```
+cd comanage-registry-training-deployment
+rm ./ssh_mux_*
+kill $SSH_AGENT_PID
+unset SSH_AUTH_SOCK
+eval `ssh-agent -s`
+ssh-add ./AWS-Trng-1.pem
+```

@@ -7,5 +7,5 @@
   tasks:
 
     - name: Set FQDN for node
-      command: "hostnamectl set-hostname {{ ec2_tag_private_fqdn }}"
-      when: ansible_facts['nodename'] != ec2_tag_private_fqdn 
+      command: "hostnamectl set-hostname {{ private_fqdn }}"
+      when: ansible_facts['nodename'] != private_fqdn 

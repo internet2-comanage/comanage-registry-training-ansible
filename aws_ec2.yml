@@ -1,0 +1,12 @@
+---
+plugin: aws_ec2
+regions:
+    - us-west-2
+keyed_groups:
+    - prefix: tag
+      key: tags
+hostnames:
+    - private-ip-address
+compose:
+    public_fqdn: tags.public_fqdn 
+    private_fqdn: tags.private_fqdn

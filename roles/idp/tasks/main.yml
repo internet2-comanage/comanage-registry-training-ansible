@@ -109,6 +109,14 @@
       group: root
       mode: '0600'
 
+  - name: Copy IdP secret properties
+    template:
+      src: secrets.properties
+      dest: /srv/docker/opt/shibboleth-idp/credentials/secrets.properties
+      owner: root
+      group: root
+      mode: '0600'
+
   - name: Copy idp.properties file
     template:
       src: idp.properties

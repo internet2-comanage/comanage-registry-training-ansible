@@ -22,7 +22,8 @@ vpc_availability_zone:
 
 ssh_bastion_instance_type: t2.nano
 # Most current CentOS 7 x86_64
-ssh_bastion_ami_id: ami-01ed306a12b7d1c96
+#ssh_bastion_ami_id: ami-01ed306a12b7d1c96
+ssh_bastion_ami_id: ami-0bc06212a56393ee1
 ssh_bastion_user: centos
 ssh_bastion_device_name: /dev/sda1
 ssh_bastion_volume_type: gp2
@@ -30,7 +31,8 @@ ssh_bastion_volume_size: 8
 
 idp_node_instance_type: t2.small
 # Most current CentOS 7 x86_64
-idp_node_ami_id: ami-01ed306a12b7d1c96
+#idp_node_ami_id: ami-01ed306a12b7d1c96
+idp_node_ami_id: ami-0bc06212a56393ee1
 idp_node_user: centos
 idp_node_device_name: /dev/sda1
 idp_node_volume_type: gp2
@@ -41,7 +43,8 @@ training_node_count: 2
 
 training_node_instance_type: t2.small
 # Most current CentOS 7 x86_64
-training_node_ami_id: ami-01ed306a12b7d1c96
+#training_node_ami_id: ami-01ed306a12b7d1c96
+training_node_ami_id: ami-0bc06212a56393ee1
 training_node_user: centos
 training_node_device_name: /dev/sda1
 training_node_volume_type: gp2

@@ -6,4 +6,5 @@ share
 ssh_config
 ssh_mux*
 ec2.py
+.vault_pass.txt
 .*.swp

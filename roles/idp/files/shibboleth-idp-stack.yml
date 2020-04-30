@@ -2,7 +2,7 @@ version: '3.7'
 
 services:
     shibboleth-idp:
-        image: tier/shib-idp:3.4.6_20191002
+        image: tier/shib-idp:4.0.0_20200422
         volumes:
             - /srv/docker/usr/local/tomcat/conf/server.xml:/usr/local/tomcat/conf/server.xml
             - /srv/docker/opt/shibboleth-idp/conf/idp.properties:/opt/shibboleth-idp/conf/idp.properties
@@ -16,6 +16,7 @@ services:
             - /srv/docker/opt/shibboleth-idp/credentials/idp-encryption.key:/opt/shibboleth-idp/credentials/idp-encryption.key
             - /srv/docker/opt/shibboleth-idp/credentials/idp-encryption.crt:/opt/shibboleth-idp/credentials/idp-encryption.crt
             - /srv/docker/opt/shibboleth-idp/credentials/sealer.jks:/opt/shibboleth-idp/credentials/sealer.jks
+            - /srv/docker/opt/shibboleth-idp/credentials/secrets.properties:/opt/shibboleth-idp/credentials/secrets.properties
             - /srv/docker/opt/shibboleth-idp/metadata/registry-metadata.xml:/opt/shibboleth-idp/metadata/registry-metadata.xml
         # Sleep for 10 seconds to give time for LDAP to come up and then start the IdP.
         entrypoint: 

@@ -121,7 +121,8 @@
   - name: Copy Apache configuration file
     template:
       src: 000-comanage.conf
-      dest: /srv/docker/etc/apache2/sites-available/000-comanage.conf
+      #dest: /srv/docker/etc/apache2/sites-available/000-comanage.conf
+      dest: /srv/docker/etc/httpd/conf.d/000-comanage.conf
       owner: root
       group: root
       mode: '0644'
