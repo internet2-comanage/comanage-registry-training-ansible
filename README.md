@@ -126,6 +126,13 @@ To provision the infrastructure execute the playbook:
 ansible-playbook comanage_registry_training.yml
 ```
 
+To reconfigure only the training nodes once they have already
+been provisioned:
+
+```
+ansible-playbook training_nodes.yml --tags training_nodes
+```
+
 ## SSH Access
 
 Trainers may use their provisioned SSH keys to access all nodes. Each trainer

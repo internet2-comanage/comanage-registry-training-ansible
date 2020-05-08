@@ -4,8 +4,11 @@
       path: /etc/ssh/sshd_config
       regexp: '^PasswordAuthentication'
       line: PasswordAuthentication yes
-    notify:
-      - restart sshd
+
+  - name: Restart sshd
+    systemd:
+      name: sshd
+      state: restarted
 
   - name: Passwordless sudo
     lineinfile:

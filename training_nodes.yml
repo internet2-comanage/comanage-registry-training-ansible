@@ -249,7 +249,13 @@
 
     - import_role:
         name: common
+      tags:
+        - training_nodes
     - import_role:
         name: swarm
+      tags:
+        - training_nodes
     - import_role:
         name: training
+      tags:
+        - training_nodes
