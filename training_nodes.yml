@@ -97,7 +97,7 @@
         health_check_port: traffic-port
         health_check_protocol: http
         healthy_threshold_count: 3
-        successful_response_codes: "200"
+        successful_response_codes: "200,301,302"
         unhealthy_threshold_count: 5
         targets:
           - Id: "{{ item.tagged_instances[0].id }}"
