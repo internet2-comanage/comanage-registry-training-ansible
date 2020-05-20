@@ -1,6 +1,7 @@
 ---
    force_update_stack_file: no
-   olc_root_pw: "{CRYPT}$6$rounds=5000$RMNH6IpoChSTxPzx$r9c67vaf.vP7HExQTFeR.7kioNEWU5/BiJHfs/.3xjcYmJ9R594IIRpey.IyENS5iBdTnpfBOvOYqS/cCM/8.0"
+   force_update_structure_ldif_file: no
+   olc_root_pw: "{CRYPT}$6$rounds=5000$NONtmZNhW3kDoLfx$qbPetT/IJsOQmS0DqsklGkMKzTHysESz5/66NcEWWZ2ZhS4xo3BcLUbyiV5i4nwyNwxi.fKtj01iFQtBbo3y11"
    olc_root_dn_password: !vault |
           $ANSIBLE_VAULT;1.1;AES256
           39366562316237336539383637633263626163663337303965326336623465636638656437383764

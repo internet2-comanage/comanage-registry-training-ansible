@@ -57,6 +57,9 @@
       owner: root
       group: root
       mode: '0644'
+      force: "{{ force_update_structure_ldif_file }}"
+    tags:
+      - update_structure_ldif_file
 
   - name: Copy olcAccess LDIF input file
     copy:
