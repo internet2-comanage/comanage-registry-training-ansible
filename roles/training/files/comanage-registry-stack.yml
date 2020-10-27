@@ -21,7 +21,7 @@ services:
                 tag: "mariadb-{{.Name}}"
 
     registry:
-        image: tier/comanage:3.2.4-20200430
+        image: i2incommon/comanage-registry:3.3.1-20201026
         volumes:
             - /srv/docker/srv/comanage-registry/local:/srv/comanage-registry/local
             - /srv/docker/etc/shibboleth/shibboleth2.xml:/etc/shibboleth/shibboleth2.xml
@@ -42,7 +42,8 @@ services:
             - COMANAGE_REGISTRY_EMAIL_PORT=465
             - COMANAGE_REGISTRY_EMAIL_ACCOUNT=comanagetraining@gmail.com
             - COMANAGE_REGISTRY_EMAIL_ACCOUNT_PASSWORD_FILE=/run/secrets/comanage_registry_email_account_password
-            - COMANAGE_REGISTRY_EMAIL_FROM=array('comanagetraining@gmail.com' => 'Registry')
+            - COMANAGE_REGISTRY_EMAIL_FROM_EMAIL=comanagetraining@gmail.com
+            - COMANAGE_REGISTRY_EMAIL_FROM_NAME=Registry
             - SHIBBOLETH_SP_ENCRYPT_CERT=/run/secrets/shibboleth_sp_encrypt_cert
             - SHIBBOLETH_SP_ENCRYPT_PRIVKEY=/run/secrets/shibboleth_sp_encrypt_privkey
             - SHIBBOLETH_SP_SIGNING_CERT=/run/secrets/shibboleth_sp_signing_cert
@@ -63,8 +64,19 @@ services:
             options:
                 tag: "registry_{{.Name}}"
 
+    cron:
+        image: i2incommon/comanage-registry-cron:3.3.1-20201026
+        volumes:
+            - /srv/docker/srv/comanage-registry/local:/srv/comanage-registry/local
+        deploy:
+            replicas: 1
+        logging:
+            driver: journald
+            options:
+                tag: "cron_{{.Name}}"
+
     ldap:
-        image: sphericalcowgroup/comanage-registry-slapd:2
+        image: sphericalcowgroup/comanage-registry-slapd:4
         command: ["slapd", "-d", "256", "-h", "ldapi:/// ldap:///", "-u", "openldap", "-g", "openldap"]
         volumes:
             - /srv/docker/var/lib/ldap:/var/lib/ldap

@@ -2,7 +2,7 @@ version: '3.7'
 
 services:
     shibboleth-idp:
-        image: tier/shib-idp:4.0.0_20200422
+        image: tier/shib-idp:4.0.1_20200918
         volumes:
             - /srv/docker/usr/local/tomcat/conf/server.xml:/usr/local/tomcat/conf/server.xml
             - /srv/docker/opt/shibboleth-idp/conf/idp.properties:/opt/shibboleth-idp/conf/idp.properties
@@ -35,7 +35,7 @@ services:
                 tag: "shibboleth-idp_{{.Name}}"
 
     ldap:
-        image: sphericalcowgroup/comanage-registry-slapd:2
+        image: sphericalcowgroup/comanage-registry-slapd:4
         command: ["slapd", "-d", "256", "-h", "ldapi:/// ldap:///", "-u", "openldap", "-g", "openldap"]
         volumes:
             - /srv/docker/var/lib/ldap:/var/lib/ldap

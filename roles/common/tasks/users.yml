@@ -68,7 +68,10 @@
       comment: COmanage Training User
       uid: 2000
       home: /home/training
-      password: "$6$Vi9PQcxYJ.VBZ$RD.yWppXJUvqTBcicu4V1VTwcfpILQ6fisdXbl1VRwezpPr88p5ufW8fL4lmoVKgyGVgFIOQt1LL3Z0KlEOvK/"
+      # The password chosen can be hashed using mkpasswd command found on most Linux deployments
+      #
+      # mkpasswd --method=sha-512
+      password: "$6$k72rMBqah9omQW$ii9NcQTJHJtlESDq1PyX0Xc7bqwcogk0qwZtDsSjKi9gLRirHvSTDOIUP.x3IuVsIp1jc2MQyjvRtSulYWDDq."
       shell: /bin/bash
       group: training
       append: yes
