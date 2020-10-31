@@ -69,6 +69,9 @@ services:
         image: i2incommon/comanage-registry-cron:3.3.1-20201026
         volumes:
             - /srv/docker/srv/comanage-registry/local:/srv/comanage-registry/local
+        environment:
+            - COMANAGE_REGISTRY_NO_DATABASE_CONFIG=1
+            - COMANAGE_REGISTRY_NO_EMAIL_CONFIG=1
         deploy:
             replicas: 1
         logging:
