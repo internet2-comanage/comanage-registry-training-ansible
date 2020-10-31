@@ -163,7 +163,7 @@ To reconfigure one specific node, for example
 ansible-playbook \
     training_nodes.yml \
     --tags training_nodes \
-    --limt tag_public_fqdn_registry16_comanage_incommon_training
+    --limit tag_public_fqdn_registry4_comanage_incommon_training
 ```
 
 To force an update of the COmanage Registry services stack file:
