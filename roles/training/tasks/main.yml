@@ -132,6 +132,22 @@
       group: root
       mode: '0644'
 
+  - name: Copy registar FileSource CSV input file
+    copy:
+      src: registrar.csv
+      dest: /srv/docker/srv/comanage-registry/local/registrar.csv
+      owner: root
+      group: root
+      mode: '0644'
+    tags:
+      - update_csv
 
-
-
+  - name: Copy human resources FileSource CSV input file
+    copy:
+      src: hr.csv
+      dest: /srv/docker/srv/comanage-registry/local/hr.csv
+      owner: root
+      group: root
+      mode: '0644'
+    tags:
+      - update_csv
