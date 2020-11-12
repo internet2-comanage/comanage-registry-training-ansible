@@ -119,8 +119,8 @@ Review that file before running the playbook.
 
 ## Changing Training Password
 
-The password used by trainees for SSH and when authenticating to the IdP
-needs to be set in two (2) places:
+The password used by trainees for SSH, authenticating to the IdP,
+and for the LDAP users, needs to be set in three (3) places:
 
 1. The file `roles/common/tasks/users.yml`. Use the `mkpasswd` Linux utility to hash the
 password:
@@ -128,11 +128,18 @@ password:
     mkpasswd --method=sha-512
     ```
 
-1. The file `roles/idp/files/config-always-01.ldif`. Use the `slappasswd` Linux utilty to
+1. The LDIF files `roles/idp/files/config-always-01.ldif` and
+`roles/training/files/config-always-01.ldif`. Use the `slappasswd` Linux utilty to
 hash the password and then edit the file using `ansible-vault edit`:
 
     ```
     /usr/sbin/slappasswd -c '$6$rounds=5000$%.86s'
+    ```
+
+1. The file `roles/training/vars/main.yml`. To encrypt the file use
+
+    ```
+    ansible-vault encrypt_string 'PASSWORD' --name olc_root_dn_password
     ```
 
 ## Provision the COmanage Training Infrastructure

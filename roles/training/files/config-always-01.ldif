@@ -16,7 +16,7 @@ objectClass: account
 objectClass: simpleSecurityObject
 uid: registry_user
 description: COmanage Registry user
-userPassword: {CRYPT}$6$rounds=5000$NONtmZNhW3kDoLfx$qbPetT/IJsOQmS0DqsklGkMKzTHysESz5/66NcEWWZ2ZhS4xo3BcLUbyiV5i4nwyNwxi.fKtj01iFQtBbo3y11
+userPassword: {CRYPT}$6$rounds=5000$q9CuhbEWltzW70Kq$9sRyYMpx5UC9.wyBonMb97Bq9XekZtJJIC8du73SffiAQ7fWp5raNrUXtasQWzlFnP0gyS3vKIedpenwU1qcG/
 
 dn: ou=people,o=Training,dc=comanage,dc=incommon,dc=training
 changetype: add
