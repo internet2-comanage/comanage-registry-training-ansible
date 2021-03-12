@@ -6,7 +6,7 @@
   tasks:
 
     - name: Security group SSH into bastion host
-      ec2_group:
+      amazon.aws.ec2_group:
         name: COmanage Training SSH bastion
         tags:
             Name: comanage_training_ssh_bastion
@@ -23,7 +23,7 @@
 
     # For each public subnet, build a bastion host
     - name: Provision SSH bastion hosts
-      ec2:
+      amazon.aws.ec2:
         key_name: AWS-Trng-1
         group_id: "{{ bastion_ssh_security_group.group_id }}"
         instance_type: "{{ ssh_bastion_instance_type }}"
@@ -58,7 +58,7 @@
       loop: "{{ bastion.results }}"
 
     - name: Create CNAME entries for bastion hosts
-      route53:
+      community.aws.route53:
         state: present
         zone: "{{ r53_hosted_zone }}"
         record: "{{ item.tagged_instances[0].tags.public_fqdn }}"
@@ -101,10 +101,6 @@
   strategy: free
 
   tasks:
-    - name: Import global variables
-      include_vars:
-        file: "vars/global.yml"
-
     - import_role:
         # Refer to the file roles/common/tasks/main.yml
         name: common

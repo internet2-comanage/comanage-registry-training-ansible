@@ -2,7 +2,7 @@ version: '3.7'
 
 services:
     shibboleth-idp:
-        image: tier/shib-idp:4.0.1_20200918
+        image: i2incommon/shib-idp:4.0.1_20210302
         volumes:
             - /srv/docker/usr/local/tomcat/conf/server.xml:/usr/local/tomcat/conf/server.xml
             - /srv/docker/opt/shibboleth-idp/conf/idp.properties:/opt/shibboleth-idp/conf/idp.properties

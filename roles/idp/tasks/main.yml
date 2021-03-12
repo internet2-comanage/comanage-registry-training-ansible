@@ -1,8 +1,4 @@
 ---
-  - name: import global variables
-    include_vars:
-      file: "vars/global.yml"
-
   - name: Create volume mount point directories
     file:
       path: "{{ item }}"
@@ -41,8 +37,38 @@
       group: root
       mode: '0644'
 
+  - name: Create idp_user password hash for LDIF input file
+    command:
+      argv:
+        - "/usr/sbin/slappasswd"
+        - "-c"
+        - "$6$rounds=5000$%.86s"
+        - "-s"
+        - "{{ idp_user_ldap_bind_password }}"
+    delegate_to: localhost
+    register: slappasswd_out
+
+  - name: Record idp_user password hash for LDIF input file
+    set_fact:
+      idp_user_ldap_bind_password_hash: "{{ slappasswd_out.stdout }}"
+
+  - name: Create userPassword hash for LDIF input file
+    command:
+      argv:
+        - "/usr/sbin/slappasswd"
+        - "-c"
+        - "$6$rounds=5000$%.86s"
+        - "-s"
+        - "{{ comanage_training_password }}"
+    delegate_to: localhost
+    register: slappasswd_out
+
+  - name: Record userPassword hash for LDIF input file
+    set_fact:
+      comanage_training_password_hash: "{{ slappasswd_out.stdout }}"
+
   - name: Copy structure LDIF input file
-    copy:
+    template:
       src: config-always-01.ldif
       dest: /srv/docker/ldif/config-always-01.ldif
       owner: root

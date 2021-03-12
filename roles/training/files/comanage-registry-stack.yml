@@ -2,7 +2,7 @@ version: '3.7'
 
 services:
     database:
-        image: mariadb:10.4.8
+        image: mariadb:10.4.18
         volumes:
             - /srv/docker/var/lib/mysql:/var/lib/mysql
         environment:
@@ -21,7 +21,7 @@ services:
                 tag: "mariadb-{{.Name}}"
 
     registry:
-        image: i2incommon/comanage-registry:3.3.1-20201026
+        image: i2incommon/comanage-registry:3.3.2-20210309
         volumes:
             - /srv/docker/srv/comanage-registry/local:/srv/comanage-registry/local
             - /srv/docker/etc/shibboleth/shibboleth2.xml:/etc/shibboleth/shibboleth2.xml
@@ -66,7 +66,7 @@ services:
                 tag: "registry_{{.Name}}"
 
     cron:
-        image: i2incommon/comanage-registry-cron:3.3.1-20201026
+        image: i2incommon/comanage-registry-cron:3.3.2-20210309
         volumes:
             - /srv/docker/srv/comanage-registry/local:/srv/comanage-registry/local
         environment:

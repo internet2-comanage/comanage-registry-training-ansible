@@ -64,12 +64,15 @@ To set up the environment for ansible the first time:
 ```
 git clone https://github.com/cilogon/comanage-registry-ansible.git
 cd comanage-registry-training-deployment
-virtualenv -p python3.7 ./
+python3 -m venv .
 source bin/activate
 pip install --upgrade pip
-pip install ansible==2.10.1
+pip install ansible==2.10.7
 pip install boto
 pip install boto3
+ansible-galaxy collection install amazon.aws
+ansible-galaxy collection install community.aws
+ansible-galaxy collection install community.docker
 cp /path/to/AWS-Trng-1.pem .
 ```
 
@@ -83,7 +86,7 @@ Create a file to hold the vault password, e.g.
 touch ./.vault_pass.txt
 chmod 600 ./.vault_pass.txt
 ```
-Find the vault password from and enter it into the file you just created.
+Find the vault password and enter it into the file you just created.
 
 ## Initialization Before Running Playbooks
 
@@ -112,7 +115,7 @@ Most of the configurable details, including the number of training nodes to
 deploy, are set in the file
 
 ```
-vars/global.yml
+group_vars/all.yml
 ```
 
 Review that file before running the playbook.
@@ -120,27 +123,15 @@ Review that file before running the playbook.
 ## Changing Training Password
 
 The password used by trainees for SSH, authenticating to the IdP,
-and for the LDAP users, needs to be set in three (3) places:
+and for configuring the COmanage LDAP Provisioner is also set in the file
+`group_vars/all.yml`.
 
-1. The file `roles/common/tasks/users.yml`. Use the `mkpasswd` Linux utility to hash the
-password:
-    ```
-    mkpasswd --method=sha-512
-    ```
+Once you have determined the password, use the following command to
+generate the encrypted version to paste into that file:
 
-1. The LDIF files `roles/idp/files/config-always-01.ldif` and
-`roles/training/files/config-always-01.ldif`. Use the `slappasswd` Linux utilty to
-hash the password and then edit the file using `ansible-vault edit`:
-
-    ```
-    /usr/sbin/slappasswd -c '$6$rounds=5000$%.86s'
-    ```
-
-1. The file `roles/training/vars/main.yml`. To encrypt the file use
-
-    ```
-    ansible-vault encrypt_string 'PASSWORD' --name olc_root_dn_password
-    ```
+```
+ansible-vault encrypt_string 'PASSWORD' --name comanage_training_password
+```
 
 ## Provision the COmanage Training Infrastructure
 
@@ -180,6 +171,15 @@ ansible-playbook \
     training_nodes.yml \
     --tags update_stack_file \
     -e force_update_stack_file=yes
+```
+
+To force an update of the LDIF used by training node LDAP:
+
+```
+ansible-playbook \
+    training_nodes.yml \
+    --tags update_structure_ldif_file \
+    -e force_update_structure_ldif_file=yes
 ```
 
 ## SSH Access

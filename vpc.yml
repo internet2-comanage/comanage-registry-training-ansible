@@ -6,7 +6,7 @@
   tasks:
 
     - name: VPC for COmanage Registry training
-      ec2_vpc_net:
+      amazon.aws.ec2_vpc_net:
         name: comanage_training
         cidr_block: "{{ vpc_cidr_block }}"
         region: "{{ comanage_training_region }}"
@@ -21,7 +21,7 @@
         msg: "vpc_id: {{ comanage_training_vpc.vpc.id }}"
 
     - name: Internet gateway for COmanage Registry training VPC
-      ec2_vpc_igw:
+      community.aws.ec2_vpc_igw:
         vpc_id: "{{ comanage_training_vpc.vpc.id }}"
         region: "{{ comanage_training_region }}"
         state: present
@@ -34,7 +34,7 @@
         msg: "gateway_id: {{ igw.gateway_id }}"
 
     - name: Public subnet for COmanage Registry training
-      ec2_vpc_subnet:
+      amazon.aws.ec2_vpc_subnet:
         state: present
         vpc_id: "{{ comanage_training_vpc.vpc.id }}"
         region: "{{ comanage_training_region }}"
@@ -61,7 +61,7 @@
       loop: "{{ subnet_public.results }}"
 
     - name: Route table through Internet gateway for public subnets
-      ec2_vpc_route_table:
+      community.aws.ec2_vpc_route_table:
         vpc_id: "{{ comanage_training_vpc.vpc.id }}"
         region: "{{ comanage_training_region }}"
         tags:
@@ -72,7 +72,7 @@
             gateway_id: igw
 
     - name: NAT gateway for public subnet
-      ec2_vpc_nat_gateway:
+      community.aws.ec2_vpc_nat_gateway:
         region: "{{ comanage_training_region }}"
         state: present
         subnet_id: "{{ item.subnet.id }}"
@@ -92,7 +92,7 @@
       loop: "{{ nat_gateway.results }}"
 
     - name: Private subnet for COmanage Registry training
-      ec2_vpc_subnet:
+      amazon.aws.ec2_vpc_subnet:
         state: present
         vpc_id: "{{ comanage_training_vpc.vpc.id }}"
         region: "{{ comanage_training_region }}"
@@ -124,7 +124,7 @@
       loop: "{{ subnet_private.results }}"
 
     - name: Build routing tables for private subnet through NAT GW
-      ec2_vpc_route_table:
+      community.aws.ec2_vpc_route_table:
         vpc_id: "{{ comanage_training_vpc.vpc.id }}"
         region: "{{ comanage_training_region }}"
         tags:

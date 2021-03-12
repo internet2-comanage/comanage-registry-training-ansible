@@ -2,6 +2,7 @@ AWS-Trng-1.pem
 bin
 include
 lib
+lib64
 share
 ssh_config
 ssh_mux*

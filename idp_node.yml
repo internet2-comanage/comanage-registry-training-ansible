@@ -15,7 +15,7 @@
         idp_node_rules: "{{ idp_node_rules | default([]) | union( [{ 'proto': 'tcp' , 'ports': '8080', 'cidr_ip': '192.168.0.0/16', 'rule_desc': 'web traffic port 8080'}] ) }}"
 
     - name: Security group COmanage IdP node
-      ec2_group:
+      amazon.aws.ec2_group:
         name: "comanage-idp-node"
         tags:
           Name: "comanage-idp-node"
@@ -26,7 +26,7 @@
       register: idp_node_sg
 
     - name: Provision COmanage IdP node
-      ec2:
+      amazon.aws.ec2:
         key_name: AWS-Trng-1
         group_id: "{{ idp_node_sg.group_id }}"
         instance_type: "{{ idp_node_instance_type }}"
@@ -61,7 +61,7 @@
         groups: ssh_idp_node_host
 
     - name: Create A record entry for IdP node private interface
-      route53:
+      community.aws.route53:
         state: present
         zone: "{{ r53_hosted_zone }}"
         record: "{{ idp_node.tagged_instances[0].tags.private_fqdn }}"

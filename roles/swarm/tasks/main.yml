@@ -65,7 +65,7 @@
       append: yes
     loop:
       - skoranda
-      - pcaskey
+      - satkinson
 
   - name: Install bash completion
     yum:
@@ -97,5 +97,5 @@
     command: pip install docker
 
   - name: Initialize single node swarm
-    docker_swarm:
+    community.docker.docker_swarm:
       state: present

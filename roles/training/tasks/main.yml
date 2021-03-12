@@ -18,10 +18,6 @@
         - nano
       state: present
 
-  - name: import global variables
-    include_vars:
-      file: "vars/global.yml"
-
   - name: Create volume mount point directories
     file:
       path: "{{ item }}"
@@ -50,8 +46,27 @@
     tags:
       - update_stack_file
 
+  - name: Create userPassword hash for LDIF input file
+    command:
+      argv:
+        - "/usr/sbin/slappasswd"
+        - "-c"
+        - "$6$rounds=5000$%.86s"
+        - "-s"
+        - "{{ comanage_training_password }}"
+    delegate_to: localhost
+    register: slappasswd_out
+    tags:
+      - update_structure_ldif_file
+
+  - name: Record userPassword hash for LDIF input file
+    set_fact:
+      comanage_training_password_hash: "{{ slappasswd_out.stdout }}"
+    tags:
+      - update_structure_ldif_file
+
   - name: Copy structure LDIF input file
-    copy:
+    template:
       src: config-always-01.ldif
       dest: /srv/docker/ldif/config-always-01.ldif
       owner: root
@@ -70,43 +85,43 @@
       mode: '0644'
 
   - name: Create secret olc_root_pw
-    docker_secret:
+    community.general.docker_secret:
       name: olc_root_pw
-      data: "{{ olc_root_pw }}"
+      data: "{{ comanage_training_password_hash }}"
       state: present
 
   - name: Create secret olc_root_dn_password
-    docker_secret:
+    community.general.docker_secret:
       name: olc_root_dn_password
-      data: "{{ olc_root_dn_password }}"
+      data: "{{ comanage_training_password }}"
       state: present
 
   - name: Create secret comanage_registry_email_account_password
-    docker_secret:
+    community.general.docker_secret:
       name: comanage_registry_email_account_password
       data: "{{ comanage_registry_email_account_password }}"
       state: present
 
   - name: Create secret shibboleth_sp_encrypt_cert
-    docker_secret:
+    community.general.docker_secret:
       name: shibboleth_sp_encrypt_cert
       data: "{{ shibboleth_sp_encrypt_cert }}"
       state: present
 
   - name: Create secret shibboleth_sp_encrypt_privkey
-    docker_secret:
+    community.general.docker_secret:
       name: shibboleth_sp_encrypt_privkey
       data: "{{ shibboleth_sp_encrypt_privkey }}"
       state: present
 
   - name: Create secret shibboleth_sp_signing_cert
-    docker_secret:
+    community.general.docker_secret:
       name: shibboleth_sp_signing_cert
       data: "{{ shibboleth_sp_signing_cert }}"
       state: present
 
   - name: Create secret shibboleth_sp_signing_privkey
-    docker_secret:
+    community.general.docker_secret:
       name: shibboleth_sp_signing_privkey
       data: "{{ shibboleth_sp_signing_privkey }}"
       state: present

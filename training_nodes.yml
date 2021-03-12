@@ -194,7 +194,7 @@
                 - Type: forward
                   TargetGroupName: comanage-default
             Certificates:
-              - CertificateArn: arn:aws:acm:us-west-2:626413038627:certificate/7f3a9449-1fa6-41ed-ac22-a5fe7db9a694
+              - CertificateArn: "{{ aws_cert_manager_cert_arn }}"
             SslPolicy: ELBSecurityPolicy-FS-1-2-2019-08
             Rules: "{{ alb_rules }}"
           - Protocol: HTTP
