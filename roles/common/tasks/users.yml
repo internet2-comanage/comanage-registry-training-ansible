@@ -56,6 +56,23 @@
     authorized_key:
       user: satkinson
       key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC1RfhrA38OgbAECtlav8sRSF/v61xzmfmVBRWti9YYnW+Ik0vkJgC2pwT2dVnFYn334KQan9o2y7enCOuw0N2od/gUdtHeeUzYggS5azqHRDvOH5Q5Xx73YBdt6Vf3MGOCTS1+Beroja5Ni1+wN6HLNwN4AalLMxJbLEdCjndLmaLNHPYRN8HwLch/0M8fNHr6MEMhV1wW5tRg1s1NgNGjoBJBHJ1TLWokTFgnPlTwUaEC2jt32dOfrcKVWN6H9zfROnUM0PFsIAWnwVjsUlvesTqwVCFHVj+5nCxrmqE/zSgdFKiHxPiUtNxHBlwTFgtw3390kTI7rz1/fno177Vp"
+      
+  - name: Laura Paglione
+    user:
+      name: lpaglione
+      comment: Laura Paglione
+      uid: 1013
+      home: /home/lpaglione
+      password: "*"
+      shell: /bin/bash
+      group: trainers
+      append: yes
+      groups: wheel
+
+  - name: Laura Paglione authorized ssh key
+    authorized_key:
+      user: satkinson
+      key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDpX1fq0+o8/dS4oB3SbDYUepTpPlBEbHAXOaTyZeNLzNrKiF43W0T3PEHZjWZbV1Nf0X0nI9ddnRB/wuiPk5fwZu7Znztc0cN+6ZK0M2RAJEA0uN+L01Pysrj2DmSeEl1N4el547mM3+f9W5jZ1fMRMfBLaJ+kj+so8KBX1tnkzYG7DLaCXR597isiKl1rfjP0/wZEsqM9juBLxqDarIztao/WDvKUAl+PEGRCEKYh6Bd4ruKZunzygNOf3KZDdxCa+f/7uO18oGtjuizvfwqS8w3ZsrkGWsc1cv8qYuMsgbIe/RKX8Nj8D4gs0HkswYp5+B2Y1e8fX5dIxuxRO5PaHbct7+84QCltCsnEfvxYBQUtoKXngq63jUL98UQI2Vo+8wTW4fLd6E7sOtXqkphGj199FGoE8PeAAL7lmvKLU6030OONQKzvEbejxbMPxXGX54MSB65nAfJPndC3BwK9CM4/Fxbo1YjI1ZZXZiz/r6f5k5RC2phglCpQ728puKCnRrCorv77JIRJ3/+THMQcrl7XXbFWz/2HkgufX8c6maSZpbbRB6Bf5kIHEt8xJ0aVDWXrP447hle/7CIlAh5E7/BYJrzWF9+9LGAIzL7RWZ4Fk0k8xB8l3FERJoIfTB073cGkWTkBXvUT3oBCfslSGRl5+TndcDGPwcldEeRe5Q=="
 
   - name: Training unix group
     group:
