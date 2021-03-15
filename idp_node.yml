@@ -77,6 +77,10 @@
         timeout: 300
       register: idp_node_ssh_connection
 
+    - name: Pause two minutes for IdP node to come up
+      ansible.builtin.pause:
+        minutes: 2
+
 - hosts: ssh_idp_node_host
   become: yes
   gather_facts: True

@@ -239,6 +239,10 @@
 
     - name: Refresh inventory to pick up ec2 tags
       meta: refresh_inventory
+
+    - name: Pause two minutes for training node to come up
+      ansible.builtin.pause:
+        minutes: 2
               
 - hosts: tag_role_comanage_registry
   become: yes

@@ -93,6 +93,10 @@
       register: bastion_ssh_connections
       loop: "{{ bastion.results }}"
 
+    - name: Pause two minutes for bastion nodes to come up
+      ansible.builtin.pause:
+        minutes: 2
+
 # Now provision inside all of the bastion hosts
 - hosts: ssh_bastion_hosts
   become: yes
