@@ -62,7 +62,7 @@ and provision (or renew) an X.509 wildcard certificate for the domain
 To set up the environment for ansible the first time:
 
 ```
-git clone https://github.com/cilogon/comanage-registry-ansible.git
+git clone https://github.internet2.edu/skoranda/comanage-registry-training-ansible.git
 cd comanage-registry-training-deployment
 python3 -m venv .
 source bin/activate
