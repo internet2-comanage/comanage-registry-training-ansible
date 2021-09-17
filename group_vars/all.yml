@@ -70,3 +70,10 @@ training_node_user: centos
 training_node_device_name: /dev/sda1
 training_node_volume_type: gp2
 training_node_volume_size: 20
+
+# Docker version
+docker_ce_package_version: "5:20.10.5~3-0~debian-buster"
+docker_ce_cli_package_version: "5:20.10.5~3-0~debian-buster"
+containerd_io_package_version: "1.4.3-1"
+
+

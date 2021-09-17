@@ -5,15 +5,15 @@
       groups: docker
       append: yes
 
-  - name: Add training user to wheel group
+  - name: Add training user to sudo group
     user:
       name: training
-      groups: wheel
+      groups: sudo
       append: yes
 
   - name: Install convenience packages
-    yum:
-      name:
+    ansible.builtin.apt:
+      pkg:
         - emacs
         - nano
       state: present
