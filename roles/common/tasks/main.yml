@@ -1,14 +1,14 @@
 ---
-  - name: Run yum update to get latest packages
-    yum:
-        name: '*'
-        state: latest
+  - name: Safe update of packages
+    ansible.builtin.apt:
+      upgrade: safe
+      update_cache: yes
 
   - name: Install convenience packages
-    yum:
-      name:
+    ansible.builtin.apt:
+      pkg:
         - bash-completion
-        - bind-utils
+        - bind9-dnsutils
         - screen
         - vim
       state: present
