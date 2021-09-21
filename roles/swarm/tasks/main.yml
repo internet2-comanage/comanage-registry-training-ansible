@@ -9,6 +9,11 @@
     notify:
       - reload systemd-journald
 
+  - name: Install gnupg2
+    apt:
+      name: gnupg2
+      update_cache: yes
+
   - name: Add Docker CE repository key
     apt_key:
       url: https://download.docker.com/linux/debian/gpg

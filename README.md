@@ -63,7 +63,7 @@ To set up the environment for ansible the first time:
 
 ```
 git clone https://github.internet2.edu/skoranda/comanage-registry-training-ansible.git
-cd comanage-registry-training-deployment
+cd comanage-registry-training-ansible
 python3 -m venv .
 source bin/activate
 pip install --upgrade pip

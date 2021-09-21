@@ -52,7 +52,7 @@ tWc0EHubiXGtYVs77EhA7wLWh8S6rv2dHCF3PZiYmRjT
         
         <SingleSignOnService
                 Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
-                Location="https://login.comanage.incommon.training/idp/profile/SAML2/Redirect/SSO"/>
+		Location="https://login.{{ r53_dns_domain }}/idp/profile/SAML2/Redirect/SSO"/>
     </IDPSSODescriptor>
 
     <Organization>

@@ -60,7 +60,7 @@ E+M/1FURO5+w6Q0wIjoraFRnfrBrIKCozNssAvbClcwHuiFuNX8hUmGBnbs7i6KX
 {% for myindex in range(1, lookup('vars', 'training_node_count') + 1, 1) | list %}
             <AssertionConsumerService 
                 Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" 
-                Location="https://registry{{ myindex }}.comanage.incommon.training/Shibboleth.sso/SAML2/POST" 
+		Location="https://registry{{ myindex }}.{{ r53_dns_domain }}/Shibboleth.sso/SAML2/POST" 
                 index="{{ myindex }}"/>
 {% endfor %}
 

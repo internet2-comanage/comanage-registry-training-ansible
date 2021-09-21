@@ -33,7 +33,7 @@
       shell: /bin/bash
       group: trainers
       append: yes
-      groups: wheel
+      groups: sudo
 
   - name: Scott Koranda authorized ssh key
     authorized_key:
@@ -50,7 +50,7 @@
       shell: /bin/bash
       group: trainers
       append: yes
-      groups: wheel
+      groups: sudo
 
   - name: Shayna Atkinson authorized ssh key
     authorized_key:
@@ -67,7 +67,7 @@
       shell: /bin/bash
       group: trainers
       append: yes
-      groups: wheel
+      groups: sudo
 
   - name: Laura Paglione authorized ssh key
     authorized_key:

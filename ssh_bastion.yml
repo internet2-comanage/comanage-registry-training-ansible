@@ -24,7 +24,7 @@
     # For each public subnet, build a bastion host
     - name: Provision SSH bastion hosts
       amazon.aws.ec2:
-        key_name: AWS-Trng-1
+        key_name: "{{ training_node_ssh_key_name }}"
         group_id: "{{ bastion_ssh_security_group.group_id }}"
         instance_type: "{{ ssh_bastion_instance_type }}"
         image: "{{ ssh_bastion_ami_id }}"

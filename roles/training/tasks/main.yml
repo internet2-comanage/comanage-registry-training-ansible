@@ -136,7 +136,14 @@
     loop:
       - shibboleth2.xml
       - attribute-map.xml
-      - idp-metadata.xml
+
+  - name: Copy Shibboleth SP metadata file
+    template:
+      src: idp-metadata.xml
+      dest: "/srv/docker/etc/shibboleth/idp-metadata.xml"
+      owner: root
+      group: root
+      mode: '0644'
 
   - name: Copy Apache configuration file
     template:

@@ -31,7 +31,7 @@
 
     - name: Provision COmanage training nodes
       ec2:
-        key_name: AWS-Trng-1
+        key_name: "{{ training_node_ssh_key_name }}"
         group_id: "{{ training_node_sg.group_id }}"
         instance_type: "{{ training_node_instance_type }}"
         image: "{{ training_node_ami_id }}"

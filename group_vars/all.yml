@@ -5,11 +5,11 @@
 # ansible-vault encrypt_string 'THE_PASSWORD' --name 'comanage_training_password'
 comanage_training_password: !vault |
           $ANSIBLE_VAULT;1.1;AES256
-          31636362373339666232313164373435343362373936613838393035663732623533616238373564
-          3637653337636564616131663831346531363033396266330a613162666636666235333135383631
-          64633832633837363263653462306361636338643964326531393133643063353738626165613132
-          6462336164333237340a393062353239306564303838366264636230643136393033623064343661
-          6431
+          32313732343132636531663538353439663964333130616633663761313336636663323938396566
+          6539353462616330626235646530626662333630613635340a323230333133326232326630396263
+          64383336316234656364666630396362313563346364383735303131323266326465623531373637
+          3138373937323761360a323138383436353439633031306438373766303763643630643263356530
+          3638
 
 # It should not be necessary to change the password salt.
 comanage_training_password_salt: !vault |
@@ -22,12 +22,15 @@ comanage_training_password_salt: !vault |
 
 comanage_training_region: "us-west-2"
 
-r53_hosted_zone: incommon.training
+r53_hosted_zone: scgvm.org
 r53_dns_domain: "comanage.{{ r53_hosted_zone }}"
+
+# key for ssh-ing into training nodes
+training_node_ssh_key_name: "AWS_oregon_SCG_training"
 
 # The full ARN for an X.509 wildcard certificate provisioned by the
 # AWS Certificate Manager for domain *.comanage.incommong.training
-aws_cert_manager_cert_arn: "arn:aws:acm:us-west-2:626413038627:certificate/162508f9-f5e4-479d-bdb8-f614d8a7ccb0"
+aws_cert_manager_cert_arn: "arn:aws:acm:us-west-2:886593122405:certificate/317c209f-5552-453a-bb8b-764d65456623"
 
 vpc_cidr_block: 192.168.0.0/16
 
@@ -46,34 +49,34 @@ vpc_availability_zone:
         bastion_hostname: ssh-b
 
 ssh_bastion_instance_type: t2.nano
-# Most current CentOS 7 x86_64, see https://wiki.centos.org/Cloud/AWS#Finding_AMI_ids
-ssh_bastion_ami_id: ami-0a4497cbe959da512
-ssh_bastion_user: centos
-ssh_bastion_device_name: /dev/sda1
+# Most current Debian AMD x86_64, see https://wiki.debian.org/Cloud/AmazonEC2Image/
+ssh_bastion_ami_id: ami-07fd151b9eb3b7264
+ssh_bastion_user: admin
+ssh_bastion_device_name: /dev/xvda
 ssh_bastion_volume_type: gp2
 ssh_bastion_volume_size: 10
 
 idp_node_instance_type: t2.small
-# Most current CentOS 7 x86_64, see https://wiki.centos.org/Cloud/AWS#Finding_AMI_ids
-idp_node_ami_id: ami-0a4497cbe959da512
-idp_node_user: centos
-idp_node_device_name: /dev/sda1
+# Most current Debian AMD x86_64, see https://wiki.debian.org/Cloud/AmazonEC2Image/
+idp_node_ami_id: ami-07fd151b9eb3b7264
+idp_node_user: admin
+idp_node_device_name: /dev/xvda
 idp_node_volume_type: gp2
 idp_node_volume_size: 20
 
 training_node_count: 2
 
 training_node_instance_type: t2.small
-# Most current CentOS 7 x86_64, see https://wiki.centos.org/Cloud/AWS#Finding_AMI_ids
-training_node_ami_id: ami-0a4497cbe959da512
-training_node_user: centos
-training_node_device_name: /dev/sda1
+# Most current Debian AMD x86_64, see https://wiki.debian.org/Cloud/AmazonEC2Image/
+training_node_ami_id: ami-07fd151b9eb3b7264 
+training_node_user: admin
+training_node_device_name: /dev/xvda
 training_node_volume_type: gp2
 training_node_volume_size: 20
 
 # Docker version
-docker_ce_package_version: "5:20.10.5~3-0~debian-buster"
-docker_ce_cli_package_version: "5:20.10.5~3-0~debian-buster"
-containerd_io_package_version: "1.4.3-1"
+docker_ce_package_version: "5:20.10.8~3-0~debian-bullseye"
+docker_ce_cli_package_version: "5:20.10.8~3-0~debian-bullseye"
+containerd_io_package_version: "1.4.9-1"
 
 
