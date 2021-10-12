@@ -71,18 +71,15 @@
           - dest: 0.0.0.0/0
             gateway_id: igw
 
-    - name: NAT gateway for public subnet A
+    - name: NAT gateway for public subnet 
       community.aws.ec2_vpc_nat_gateway:
         region: "{{ comanage_training_region }}"
         state: present
         subnet_id: "{{ item.subnet.id }}"
-        eip_address:  "{{ (subnet_index == 0) | ternary( '18.236.23.61', '34.211.214.32') }}"
         if_exist_do_not_create: yes
         wait: yes
       register: nat_gateway
       loop: "{{ subnet_public.results }}"
-      loop_control:
-         index_var: subnet_index
 
     - name: List NAT GW information
       debug:
