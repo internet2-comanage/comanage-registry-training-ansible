@@ -26,7 +26,7 @@ r53_hosted_zone: incommon.training
 r53_dns_domain: "comanage.{{ r53_hosted_zone }}"
 
 # key for ssh-ing into training nodes
-training_node_ssh_key_name: "AWS-Trng-1.pem"
+training_node_ssh_key_name: "AWS-Trng-1"
 
 # The full ARN for an X.509 wildcard certificate provisioned by the
 # AWS Certificate Manager for domain *.comanage.incommong.training
@@ -75,8 +75,8 @@ training_node_volume_type: gp2
 training_node_volume_size: 20
 
 # Docker version
-docker_ce_package_version: "5:20.10.8~3-0~debian-bullseye"
-docker_ce_cli_package_version: "5:20.10.8~3-0~debian-bullseye"
-containerd_io_package_version: "1.4.9-1"
+docker_ce_package_version: "5:20.10.9~3-0~debian-bullseye"
+docker_ce_cli_package_version: "5:20.10.9~3-0~debian-bullseye"
+containerd_io_package_version: "1.4.11-1"
 
 
