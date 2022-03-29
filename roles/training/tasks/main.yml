@@ -173,3 +173,14 @@
       mode: '0644'
     tags:
       - update_csv
+
+  - name: Copy crontab file
+    copy:
+      src: crontab
+      dest: /srv/docker/srv/comanage-registry/local/crontab
+      owner: root
+      group: root
+      mode: '0644'
+    tags: 
+      - update_crontab
+

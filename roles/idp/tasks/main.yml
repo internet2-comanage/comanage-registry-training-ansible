@@ -20,6 +20,10 @@
       - /srv/docker/opt/shibboleth-idp/conf
       - /srv/docker/opt/shibboleth-idp/credentials
       - /srv/docker/opt/shibboleth-idp/metadata
+      - /srv/docker/opt/shibboleth-idp/views
+      - /srv/docker/opt/shibboleth-idp/views/admin
+      - /srv/docker/opt/shibboleth-idp/views/client-storage
+      - /srv/docker/opt/shibboleth-idp/views/intercept
 
   - name: Copy Tomcat server.xml file
     copy:
@@ -195,6 +199,14 @@
     template:
       src: registry-metadata.xml
       dest: /srv/docker/opt/shibboleth-idp/metadata/registry-metadata.xml
+      owner: root
+      group: root
+      mode: '0644'
+
+  - name: Copy views files
+    copy:
+      src: views
+      dest: /srv/docker/opt/shibboleth-idp
       owner: root
       group: root
       mode: '0644'

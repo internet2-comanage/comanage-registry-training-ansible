@@ -1,0 +1,62 @@
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+MAILTO=""
+# Run Expiration Policies for CO 1 once a day at 1:00 AM
+0 1 * * * cd /srv/comanage-registry/app && ./Console/cake job CoreJob.Expire -s --coid 1
+
+# Run Synchronize Org Identity Sources for CO 1 once a day at 1:00 AM
+0 1 * * * cd /srv/comanage-registry/app && ./Console/cake job CoreJob.Sync -s --coid 1
+
+# Run Validate Group Member for CO 1 once a day at 1:00 AM
+0 1 * * * cd /srv/comanage-registry/app && ./Console/cake job CoreJob.ValidateGroupMember -s --coid 1
+
+# Run queued jobs for CO 1 every 5 minutes
+0-59/5 * * * * cd /srv/comanage-registry/app && ./Console/cake job -q -r -c 1
+
+# Run Expiration Policies for CO 2 once a day at 6:00 AM
+0 6 * * * cd /srv/comanage-registry/app && ./Console/cake job CoreJob.Expire -s --coid 2
+
+# Run Synchronize Org Identity Sources for CO 2 once a day at 6:00 AM
+0 6 * * * cd /srv/comanage-registry/app && ./Console/cake job CoreJob.Sync -s --coid 2
+
+# Run Validate Group Member for CO 2 once a day at 6:00 AM
+0 6 * * * cd /srv/comanage-registry/app && ./Console/cake job CoreJob.ValidateGroupMember -s --coid 2
+
+# Run queued jobs for CO 2 every 5 minutes
+0-59/5 * * * * cd /srv/comanage-registry/app && ./Console/cake job -q -r -c 2
+
+# Run Expiration Policies for CO 3 once a day at 6:00 AM
+0 6 * * * cd /srv/comanage-registry/app && ./Console/cake job CoreJob.Expire -s --coid 3
+
+# Run Synchronize Org Identity Sources for CO 3 once a day at 6:00 AM
+0 6 * * * cd /srv/comanage-registry/app && ./Console/cake job CoreJob.Sync -s --coid 3
+
+# Run Validate Group Member for CO 3 once a day at 6:00 AM
+0 6 * * * cd /srv/comanage-registry/app && ./Console/cake job CoreJob.ValidateGroupMember -s --coid 3
+
+# Run queued jobs for CO 3 every 5 minutes
+0-59/5 * * * * cd /srv/comanage-registry/app && ./Console/cake job -q -r -c 3
+
+# Run Expiration Policies for CO 4 once a day at 6:00 AM
+0 6 * * * cd /srv/comanage-registry/app && ./Console/cake job CoreJob.Expire -s --coid 4
+
+# Run Synchronize Org Identity Sources for CO 4 once a day at 6:00 AM
+0 6 * * * cd /srv/comanage-registry/app && ./Console/cake job CoreJob.Sync -s --coid 4
+
+# Run Validate Group Member for CO 4 once a day at 6:00 AM
+0 6 * * * cd /srv/comanage-registry/app && ./Console/cake job CoreJob.ValidateGroupMember -s --coid 4
+
+# Run queued jobs for CO 4 every 5 minutes
+0-59/5 * * * * cd /srv/comanage-registry/app && ./Console/cake job -q -r -c 4
+
+# Run Expiration Policies for CO 5 once a day at 6:00 AM
+0 6 * * * cd /srv/comanage-registry/app && ./Console/cake job CoreJob.Expire -s --coid 5
+
+# Run Synchronize Org Identity Sources for CO 5 once a day at 6:00 AM
+0 6 * * * cd /srv/comanage-registry/app && ./Console/cake job CoreJob.Sync -s --coid 5
+
+# Run Validate Group Member for CO 5 once a day at 6:00 AM
+0 6 * * * cd /srv/comanage-registry/app && ./Console/cake job CoreJob.ValidateGroupMember -s --coid 5
+
+# Run queued jobs for CO 5 every 5 minutes
+0-59/5 * * * * cd /srv/comanage-registry/app && ./Console/cake job -q -r -c 5

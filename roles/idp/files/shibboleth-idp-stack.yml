@@ -2,7 +2,7 @@ version: '3.7'
 
 services:
     shibboleth-idp:
-        image: i2incommon/shib-idp:4.0.1_20210302
+        image: i2incommon/shib-idp:4.1.5_20220119
         volumes:
             - /srv/docker/usr/local/tomcat/conf/server.xml:/usr/local/tomcat/conf/server.xml
             - /srv/docker/opt/shibboleth-idp/conf/idp.properties:/opt/shibboleth-idp/conf/idp.properties
@@ -18,6 +18,7 @@ services:
             - /srv/docker/opt/shibboleth-idp/credentials/sealer.jks:/opt/shibboleth-idp/credentials/sealer.jks
             - /srv/docker/opt/shibboleth-idp/credentials/secrets.properties:/opt/shibboleth-idp/credentials/secrets.properties
             - /srv/docker/opt/shibboleth-idp/metadata/registry-metadata.xml:/opt/shibboleth-idp/metadata/registry-metadata.xml
+            - /srv/docker/opt/shibboleth-idp/views:/opt/shibboleth-idp/views
         # Sleep for 10 seconds to give time for LDAP to come up and then start the IdP.
         entrypoint: 
             - "/usr/bin/bash"
@@ -35,7 +36,7 @@ services:
                 tag: "shibboleth-idp_{{.Name}}"
 
     ldap:
-        image: sphericalcowgroup/comanage-registry-slapd:4
+        image: sphericalcowgroup/comanage-registry-slapd:8
         command: ["slapd", "-d", "256", "-h", "ldapi:/// ldap:///", "-u", "openldap", "-g", "openldap"]
         volumes:
             - /srv/docker/var/lib/ldap:/var/lib/ldap
