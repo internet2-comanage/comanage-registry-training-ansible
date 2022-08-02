@@ -5,11 +5,11 @@
 # ansible-vault encrypt_string 'THE_PASSWORD' --name 'comanage_training_password'
 comanage_training_password: !vault |
           $ANSIBLE_VAULT;1.1;AES256
-          32633234306463303963343034356533353265666533623339646461613233366265303632343131
-          3234303062643464383363656335383966343932303631330a383231626666326366613236633338
-          30396135396232653961653266393862656332633630616233386633396262626461613237306163
-          6537633933333430640a303736336438363439336634626562633732643032653862653130373764
-          3966
+          61306235363765346134666663666361336539313437306464623534376165633934626332623336
+          3034373766656465373331323935313765333962623563350a346162663436353431303739366664
+          64373237393736616261616337613032346534326331643462613039326639366462363064373032
+          3966323665313962330a383530633865653966633631646139393063346665663461323034626634
+          3831
 
 # It should not be necessary to change the password salt.
 comanage_training_password_salt: !vault |
@@ -50,7 +50,7 @@ vpc_availability_zone:
 
 ssh_bastion_instance_type: t2.nano
 # Most current Debian AMD x86_64, see https://wiki.debian.org/Cloud/AmazonEC2Image/
-ssh_bastion_ami_id: ami-0d0d8694ba492c02b
+ssh_bastion_ami_id: ami-01b290b93957fd408
 ssh_bastion_user: admin
 ssh_bastion_device_name: /dev/xvda
 ssh_bastion_volume_type: gp2
@@ -58,7 +58,7 @@ ssh_bastion_volume_size: 10
 
 idp_node_instance_type: t2.small
 # Most current Debian AMD x86_64, see https://wiki.debian.org/Cloud/AmazonEC2Image/
-idp_node_ami_id: ami-0d0d8694ba492c02b
+idp_node_ami_id: ami-01b290b93957fd408
 idp_node_user: admin
 idp_node_device_name: /dev/xvda
 idp_node_volume_type: gp2
@@ -68,15 +68,15 @@ training_node_count: 2
 
 training_node_instance_type: t2.small
 # Most current Debian AMD x86_64, see https://wiki.debian.org/Cloud/AmazonEC2Image/
-training_node_ami_id: ami-0d0d8694ba492c02b
+training_node_ami_id: ami-01b290b93957fd408
 training_node_user: admin
 training_node_device_name: /dev/xvda
 training_node_volume_type: gp2
 training_node_volume_size: 20
 
 # Docker version
-docker_ce_package_version: "5:20.10.12~3-0~debian-bullseye"
-docker_ce_cli_package_version: "5:20.10.12~3-0~debian-bullseye"
-containerd_io_package_version: "1.4.12-1"
+docker_ce_package_version: "5:20.10.17~3-0~debian-bullseye"
+docker_ce_cli_package_version: "5:20.10.17~3-0~debian-bullseye"
+containerd_io_package_version: "1.6.6-1"
 
 
