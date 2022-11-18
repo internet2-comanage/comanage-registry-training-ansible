@@ -5,12 +5,11 @@
 # ansible-vault encrypt_string 'THE_PASSWORD' --name 'comanage_training_password'
 comanage_training_password: !vault |
           $ANSIBLE_VAULT;1.1;AES256
-          61306235363765346134666663666361336539313437306464623534376165633934626332623336
-          3034373766656465373331323935313765333962623563350a346162663436353431303739366664
-          64373237393736616261616337613032346534326331643462613039326639366462363064373032
-          3966323665313962330a383530633865653966633631646139393063346665663461323034626634
-          3831
-
+          33656532333833346137383432643930376166373039366632303164613038646635383364346266
+          3737363632373433383430356437613733343563363432630a626466313462343332666339313233
+          38366534333864393531663137393832613261333534346666373161646436636430623964303562
+          3162306437373561350a353630653032366262306237386561313366383335626435626264373531
+          6530
 # It should not be necessary to change the password salt.
 comanage_training_password_salt: !vault |
           $ANSIBLE_VAULT;1.1;AES256
@@ -50,7 +49,7 @@ vpc_availability_zone:
 
 ssh_bastion_instance_type: t2.nano
 # Most current Debian AMD x86_64, see https://wiki.debian.org/Cloud/AmazonEC2Image/
-ssh_bastion_ami_id: ami-01b290b93957fd408
+ssh_bastion_ami_id: ami-066ac52b0a91f4138
 ssh_bastion_user: admin
 ssh_bastion_device_name: /dev/xvda
 ssh_bastion_volume_type: gp2
@@ -58,7 +57,7 @@ ssh_bastion_volume_size: 10
 
 idp_node_instance_type: t2.small
 # Most current Debian AMD x86_64, see https://wiki.debian.org/Cloud/AmazonEC2Image/
-idp_node_ami_id: ami-01b290b93957fd408
+idp_node_ami_id: ami-066ac52b0a91f4138
 idp_node_user: admin
 idp_node_device_name: /dev/xvda
 idp_node_volume_type: gp2
@@ -68,15 +67,15 @@ training_node_count: 2
 
 training_node_instance_type: t2.small
 # Most current Debian AMD x86_64, see https://wiki.debian.org/Cloud/AmazonEC2Image/
-training_node_ami_id: ami-01b290b93957fd408
+training_node_ami_id: ami-066ac52b0a91f4138
 training_node_user: admin
 training_node_device_name: /dev/xvda
 training_node_volume_type: gp2
 training_node_volume_size: 20
 
 # Docker version
-docker_ce_package_version: "5:20.10.17~3-0~debian-bullseye"
-docker_ce_cli_package_version: "5:20.10.17~3-0~debian-bullseye"
-containerd_io_package_version: "1.6.6-1"
+docker_ce_package_version: "5:20.10.20~3-0~debian-bullseye"
+docker_ce_cli_package_version: "5:20.10.20~3-0~debian-bullseye"
+containerd_io_package_version: "1.6.8-1"
 
 

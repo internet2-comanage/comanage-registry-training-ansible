@@ -27,6 +27,7 @@
       - /srv/docker/srv/comanage-registry/local
       - /srv/docker/var/lib/ldap
       - /srv/docker/var/lib/mysql
+      - /srv/docker/var/lib/campussql
       - /srv/docker/etc/ldap/slapd.d
       - /srv/docker/etc/shibboleth
       - /srv/docker/etc/apache2/sites-available
@@ -93,6 +94,18 @@
   - name: Create secret olc_root_dn_password
     community.general.docker_secret:
       name: olc_root_dn_password
+      data: "{{ comanage_training_password }}"
+      state: present
+
+  - name: Create secret mariadb_root_password
+    community.general.docker_secret:
+      name: mariadb_root_password
+      data: "{{ mariadb_root_password }}"
+      state: present
+
+  - name: Create secret mariadb_campus_user_password
+    community.general.docker_secret:
+      name: mariadb_campus_user_password
       data: "{{ comanage_training_password }}"
       state: present
 

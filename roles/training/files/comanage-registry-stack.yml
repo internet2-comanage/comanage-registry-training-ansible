@@ -19,9 +19,28 @@ services:
             driver: journald
             options:
                 tag: "mariadb-{{.Name}}"
+    
+    campusdatabase:
+        image: mariadb:10.4.22
+        volumes:
+            - /srv/docker/var/lib/campussql:/var/lib/mysql
+        environment:
+            - MARIADB_ROOT_PASSWORD_FILE=/run/secrets/mariadb_root_password
+            - MARIADB_DATABASE=campus
+            - MARIADB_USER=campus_user
+            - MARIADB_PASSWORD_FILE=/run/secrets/mariadb_campus_user_password
+        secrets:
+            - mariadb_root_password
+            - mariadb_campus_user_password
+        deploy:
+            replicas: 1
+        logging:
+            driver: journald
+            options:
+                tag: "mariadb-{{.Name}}"
 
     registry:
-        image: i2incommon/comanage-registry:4.0.1-20211223
+        image: i2incommon/comanage-registry:4.0.2-20220223
         volumes:
             - /srv/docker/srv/comanage-registry/local:/srv/comanage-registry/local
             - /srv/docker/etc/shibboleth/shibboleth2.xml:/etc/shibboleth/shibboleth2.xml
@@ -44,7 +63,7 @@ services:
             - COMANAGE_REGISTRY_EMAIL_ACCOUNT_PASSWORD_FILE=/run/secrets/comanage_registry_email_account_password
             - COMANAGE_REGISTRY_EMAIL_FROM_EMAIL=comanagetraining@gmail.com
             - COMANAGE_REGISTRY_EMAIL_FROM_NAME=Registry
-            - COMANAGE_REGISTRY_ENABLE_PLUGIN=FileSource
+            - COMANAGE_REGISTRY_ENABLE_PLUGIN=FileSource,SqlProvisioner,ApiSource,ApiProvisioner
             - SHIBBOLETH_SP_ENCRYPT_CERT=/run/secrets/shibboleth_sp_encrypt_cert
             - SHIBBOLETH_SP_ENCRYPT_PRIVKEY=/run/secrets/shibboleth_sp_encrypt_privkey
             - SHIBBOLETH_SP_SIGNING_CERT=/run/secrets/shibboleth_sp_signing_cert
@@ -66,7 +85,7 @@ services:
                 tag: "registry_{{.Name}}"
 
     cron:
-        image: i2incommon/comanage-registry-cron:4.0.1-20211223
+        image: i2incommon/comanage-registry-cron:4.0.2-20220223
         volumes:
             - /srv/docker/srv/comanage-registry/local:/srv/comanage-registry/local
         environment:
@@ -124,4 +143,8 @@ secrets:
     shibboleth_sp_signing_cert:
         external: true
     shibboleth_sp_signing_privkey:
+        external: true
+    mariadb_root_password:
+        external: true
+    mariadb_campus_user_password:
         external: true
