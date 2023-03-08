@@ -1,8 +1,8 @@
-version: '3.7'
+version: '3.8'
 
 services:
     database:
-        image: mariadb:10.4.22
+        image: mariadb:10.4.28
         volumes:
             - /srv/docker/var/lib/mysql:/var/lib/mysql
         environment:
@@ -21,7 +21,7 @@ services:
                 tag: "mariadb-{{.Name}}"
     
     campusdatabase:
-        image: mariadb:10.4.22
+        image: mariadb:10.4.28
         volumes:
             - /srv/docker/var/lib/campussql:/var/lib/mysql
         environment:
@@ -40,7 +40,7 @@ services:
                 tag: "mariadb-{{.Name}}"
 
     registry:
-        image: i2incommon/comanage-registry:4.0.2-20220223
+        image: i2incommon/comanage-registry:4.1.1-20230202
         volumes:
             - /srv/docker/srv/comanage-registry/local:/srv/comanage-registry/local
             - /srv/docker/etc/shibboleth/shibboleth2.xml:/etc/shibboleth/shibboleth2.xml
@@ -48,9 +48,9 @@ services:
             - /srv/docker/etc/shibboleth/idp-metadata.xml:/etc/shibboleth/idp-metadata.xml
             - /srv/docker/etc/httpd/conf.d/000-comanage.conf:/etc/httpd/conf.d/000-comanage.conf
         environment:
-            - COMANAGE_REGISTRY_ADMIN_GIVEN_NAME=
-            - COMANAGE_REGISTRY_ADMIN_FAMILY_NAME=
-            - COMANAGE_REGISTRY_ADMIN_USERNAME=
+            - COMANAGE_REGISTRY_ADMIN_GIVEN_NAME=Carla
+            - COMANAGE_REGISTRY_ADMIN_FAMILY_NAME=Woo
+            - COMANAGE_REGISTRY_ADMIN_USERNAME=carla.woo@comanage.incommon.training
             - COMANAGE_REGISTRY_DATASOURCE=Database/Mysql
             - COMANAGE_REGISTRY_DATABASE=registry
             - COMANAGE_REGISTRY_DATABASE_HOST=database
@@ -85,7 +85,7 @@ services:
                 tag: "registry_{{.Name}}"
 
     cron:
-        image: i2incommon/comanage-registry-cron:4.0.2-20220223
+        image: i2incommon/comanage-registry-cron:4.1.1-20230202
         volumes:
             - /srv/docker/srv/comanage-registry/local:/srv/comanage-registry/local
         environment:
@@ -115,7 +115,7 @@ services:
             - olc_root_pw
             - olc_root_dn_password
         ports:
-            - "389:389"
+                - "389:389"
         deploy:
             replicas: 1
         logging:

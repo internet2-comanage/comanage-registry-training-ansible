@@ -49,7 +49,7 @@ vpc_availability_zone:
 
 ssh_bastion_instance_type: t2.nano
 # Most current Debian AMD x86_64, see https://wiki.debian.org/Cloud/AmazonEC2Image/
-ssh_bastion_ami_id: ami-066ac52b0a91f4138
+ssh_bastion_ami_id: ami-0c1b4dff690b5d229 
 ssh_bastion_user: admin
 ssh_bastion_device_name: /dev/xvda
 ssh_bastion_volume_type: gp2
@@ -57,7 +57,7 @@ ssh_bastion_volume_size: 10
 
 idp_node_instance_type: t2.small
 # Most current Debian AMD x86_64, see https://wiki.debian.org/Cloud/AmazonEC2Image/
-idp_node_ami_id: ami-066ac52b0a91f4138
+idp_node_ami_id: ami-0c1b4dff690b5d229
 idp_node_user: admin
 idp_node_device_name: /dev/xvda
 idp_node_volume_type: gp2
@@ -67,15 +67,15 @@ training_node_count: 2
 
 training_node_instance_type: t2.small
 # Most current Debian AMD x86_64, see https://wiki.debian.org/Cloud/AmazonEC2Image/
-training_node_ami_id: ami-066ac52b0a91f4138
+training_node_ami_id: ami-0c1b4dff690b5d229
 training_node_user: admin
 training_node_device_name: /dev/xvda
 training_node_volume_type: gp2
 training_node_volume_size: 20
 
 # Docker version
-docker_ce_package_version: "5:20.10.20~3-0~debian-bullseye"
-docker_ce_cli_package_version: "5:20.10.20~3-0~debian-bullseye"
-containerd_io_package_version: "1.6.8-1"
+docker_ce_package_version: "5:23.0.1-1~debian.11~bullseye"
+docker_ce_cli_package_version: "5:23.0.1-1~debian.11~bullseye"
+containerd_io_package_version: "1.6.18-1"
 
 

@@ -1,0 +1,82 @@
+version: '3.7'
+
+services:
+
+    matchdatabase:
+        image: postgres:14.7
+        volumes: 
+            - /srv/docker/var/lib/postgresql/data:/var/lib/postgresql/data
+            - /srv/docker/docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d
+        environment:
+            - POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password
+            - COMANAGE_MATCH_DATABASE_USER_PASSWORD_FILE=/run/secrets/comanage_match_database_user_password
+        secrets:
+            - comanage_match_database_user_password
+            - postgres_password
+        deploy:
+            replicas: 1
+        logging:
+            driver: journald
+            options:
+                tag: "postgresql-{{.Name}}"
+
+    match:
+        image: i2incommon/comanage-match:1.1.0-internet2-tap-1
+        volumes:
+            - /srv/docker/srv/comanage-match/local:/srv/comanage-match/local
+            - /srv/docker/etc/shibboleth/shibboleth2.xml:/etc/shibboleth/shibboleth2.xml
+            - /srv/docker/etc/shibboleth/attribute-map.xml:/etc/shibboleth/attribute-map.xml
+            - /srv/docker/etc/shibboleth/idp-metadata.xml:/etc/shibboleth/idp-metadata.xml
+            - /srv/docker/etc/httpd/conf.d/000-comanagematch.conf:/etc/httpd/conf.d/000-comanage.conf
+        environment:
+            - COMANAGE_REGISTRY_ADMIN_GIVEN_NAME=Carla
+            - COMANAGE_REGISTRY_ADMIN_FAMILY_NAME=Woo
+            - COMANAGE_MATCH_ADMIN_USERNAME=carla.woo@comanage.incommon.training
+            - COMANAGE_MATCH_DATASOURCE=Database/Postgres
+            - COMANAGE_MATCH_DATABASE=match
+            - COMANAGE_MATCH_DATABASE_HOST=matchdatabase
+            - COMANAGE_MATCH_DATABASE_USER=match_user
+            - COMANAGE_MATCH_DATABASE_USER_PASSWORD_FILE=/run/secrets/comanage_match_database_user_password
+            - COMANAGE_MATCH_EMAIL_TRANSPORT=Smtp
+            - COMANAGE_MATCH_EMAIL_HOST=tls://smtp.gmail.com
+            - COMANAGE_MATCH_EMAIL_PORT=465
+            - COMANAGE_MATCH_EMAIL_ACCOUNT=comanagetraining@gmail.com
+            - COMANAGE_MATCH_EMAIL_ACCOUNT_PASSWORD_FILE=/run/secrets/comanage_registry_email_account_password
+            - COMANAGE_MATCH_EMAIL_FROM_EMAIL=comanagetraining@gmail.com
+            - COMANAGE_MATCH_EMAIL_FROM_NAME=Match
+            - SHIBBOLETH_SP_ENCRYPT_CERT=/run/secrets/shibboleth_sp_encrypt_cert
+            - SHIBBOLETH_SP_ENCRYPT_PRIVKEY=/run/secrets/shibboleth_sp_encrypt_privkey
+            - SHIBBOLETH_SP_SIGNING_CERT=/run/secrets/shibboleth_sp_signing_cert
+            - SHIBBOLETH_SP_SIGNING_PRIVKEY=/run/secrets/shibboleth_sp_signing_privkey
+        secrets:
+            - comanage_match_database_user_password
+            - comanage_registry_email_account_password
+            - shibboleth_sp_encrypt_cert
+            - shibboleth_sp_encrypt_privkey
+            - shibboleth_sp_signing_cert
+            - shibboleth_sp_signing_privkey
+        ports:
+            - "80:80"
+        deploy:
+            replicas: 1
+        logging:
+            driver: journald
+            options:
+                tag: "match_{{.Name}}"
+
+
+secrets:
+    comanage_registry_email_account_password:
+        external: true
+    shibboleth_sp_encrypt_cert:
+        external: true
+    shibboleth_sp_encrypt_privkey:
+        external: true
+    shibboleth_sp_signing_cert:
+        external: true
+    shibboleth_sp_signing_privkey:
+        external: true
+    comanage_match_database_user_password:
+        external: true
+    postgres_password:
+        external: true

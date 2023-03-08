@@ -33,19 +33,25 @@
       - /srv/docker/etc/apache2/sites-available
       - /srv/docker/etc/httpd/conf.d
       - /srv/docker/ldif
+      - /srv/docker/docker-entrypoint-initdb.d
+      - /srv/docker/var/lib/postgresql/data
+      - /srv/docker/srv/comanage-match/local
 
-  - name: Copy service stack file
+  - name: Copy service stack files
     copy:
-      src: comanage-registry-stack.yml
-      dest: /home/training/comanage-registry-stack.yml
+      src: "{{item}}"
+      dest: "/home/training/{{item}}"
       owner: training
       group: training
       mode: '0644'
       # Do not overwrite an existing file even if it has been
       # modified.
       force: "{{ force_update_stack_file }}"
+    loop:
+      - comanage-registry-stack.yml
+      - comanage-match-stack.yml
     tags:
-      - update_stack_file
+      - update_stack_files
 
   - name: Create userPassword hash for LDIF input file
     command:
@@ -84,6 +90,14 @@
       owner: root
       group: root
       mode: '0644'
+
+  - name: Copy postgres database initialization file
+    copy:
+      src: init-user-db.sh
+      dest: /srv/docker/docker-entrypoint-initdb.d/init-user-db.sh
+      owner: root
+      group: root
+      mode: '0755'
 
   - name: Create secret olc_root_pw
     community.general.docker_secret:
@@ -139,6 +153,30 @@
       data: "{{ shibboleth_sp_signing_privkey }}"
       state: present
 
+  - name: Create secret mysql_root_password
+    community.general.docker_secret:
+      name: mysql_root_password
+      data: "{{ mysql_root_password }}"
+      state: present
+
+  - name: Create secret mysql_registry_user_password
+    community.general.docker_secret:
+      name: mysql_registry_user_password
+      data: "{{ mysql_registry_user_password }}"
+      state: present
+
+  - name: Create secret postgres_password
+    community.general.docker_secret:
+      name: postgres_password
+      data: "{{ postgres_password }}"
+      state: present
+
+  - name: Create secret comanage_match_database_user_password
+    community.general.docker_secret:
+      name: comanage_match_database_user_password
+      data: "{{ comanage_match_database_user_password }}"
+      state: present
+
   - name: Copy Shibboleth SP configuration files
     copy:
       src: "{{ item }}"
@@ -160,12 +198,17 @@
 
   - name: Copy Apache configuration file
     template:
-      src: 000-comanage.conf
+      src: "{{item}}"
+      #src: 000-comanage.conf
       #dest: /srv/docker/etc/apache2/sites-available/000-comanage.conf
-      dest: /srv/docker/etc/httpd/conf.d/000-comanage.conf
+      #dest: /srv/docker/etc/httpd/conf.d/000-comanage.conf
+      dest: "/srv/docker/etc/httpd/conf.d/{{item}}"
       owner: root
       group: root
       mode: '0644'
+    loop:
+      - 000-comanage.conf
+      - 000-comanagematch.conf
 
   - name: Copy registar FileSource CSV input file
     copy:

@@ -1,0 +1,14 @@
+#!/bin/bash -x
+set -e
+
+declare COMANAGE_MATCH_DATABASE_USER_PASSWORD=$(< ${COMANAGE_MATCH_DATABASE_USER_PASSWORD_FILE})
+
+psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-EOSQL
+    CREATE USER match_user  PASSWORD '${COMANAGE_MATCH_DATABASE_USER_PASSWORD}';
+    CREATE DATABASE match;
+    GRANT ALL PRIVILEGES ON DATABASE match TO match_user;
+EOSQL
+ 
+psql  -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname match  <<-EOSQL
+    CREATE EXTENSION fuzzystrmatch;
+EOSQL
