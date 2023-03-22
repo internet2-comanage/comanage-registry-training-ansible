@@ -1,9 +1,9 @@
-version: '3.7'
+version: '3.8'
 
 services:
 
     matchdatabase:
-        image: postgres:14.7
+        image: postgres:13.7
         volumes: 
             - /srv/docker/var/lib/postgresql/data:/var/lib/postgresql/data
             - /srv/docker/docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d

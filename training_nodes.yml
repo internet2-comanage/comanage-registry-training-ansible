@@ -49,8 +49,8 @@
             delete_on_termination: yes
         instance_tags:
             Name: "comanage-training-node-{{ item }}"
-            private_fqdn: "registry{{ item }}-private.{{ r53_dns_domain }}"
-            public_fqdn: "registry{{ item }}.{{ r53_dns_domain }}"
+            private_fqdn: "node{{ item }}-private.{{ r53_dns_domain }}"
+            public_fqdn: "node{{ item }}.{{ r53_dns_domain }}"
             comanage_training: True
             role: comanage_registry
         count_tag:
