@@ -240,10 +240,10 @@
     tags: 
       - update_crontab
 
-  - name: Copy match upload file
+  - name: Copy match testrecords.csv file
     copy: 
-      src: upload.csv
-      dest: /srv/docker/srv/comanage-match/local/upload.csv
+      src: testrecords.csv
+      dest: /srv/docker/srv/comanage-match/local/testrecords.csv
       owner: root
       group: root
       mode: '0644'

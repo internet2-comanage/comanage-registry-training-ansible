@@ -22,6 +22,10 @@ services:
 
     match:
         image: i2incommon/comanage-match:1.1.0-internet2-tap-1
+        sysctls:
+            - net.ipv4.tcp_keepalive_time=60
+            - net.ipv4.tcp_keepalive_intvl=60
+            - net.ipv4.tcp_keepalive_probes=10
         volumes:
             - /srv/docker/srv/comanage-match/local:/srv/comanage-match/local
             - /srv/docker/etc/shibboleth/shibboleth2.xml:/etc/shibboleth/shibboleth2.xml
