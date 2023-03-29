@@ -1,4 +1,4 @@
-sor,sorid,firstname,lastname,email,firstnamepref,lastnamepref,emailpref,nationalid,dob
+sor,sorid,firstname,lastname,email,firstnamepref,lastnamepref,emailpers,nationalid,dob
 hrms,N-00001,James,Farmer,James.Farmer@redcurrant.edu,Jamie,Farmer,,863-04-0892,1943-02-12
 sis,S-0987,Frank,Farmer,,James,Farmer,,,
 hrms,N-00002,Christopher,Key,Christopher.Key@redcurrant.edu,Chris,Key,,503-26-0863,
