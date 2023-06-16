@@ -74,8 +74,9 @@ training_node_volume_type: gp2
 training_node_volume_size: 20
 
 # Docker version
-docker_ce_package_version: "5:23.0.1-1~debian.11~bullseye"
-docker_ce_cli_package_version: "5:23.0.1-1~debian.11~bullseye"
-containerd_io_package_version: "1.6.18-1"
+docker_ce_package_version: "5:23.0.4-1~debian.11~bullseye"
+docker_ce_cli_package_version: "5:23.0.4-1~debian.11~bullseye"
+containerd_io_package_version: "1.6.20-1"
+
 
 
