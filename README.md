@@ -67,7 +67,7 @@ cd comanage-registry-training-ansible
 python3 -m venv .
 source bin/activate
 pip install --upgrade pip
-pip install ansible==2.10.7
+pip install ansible==5.10.0
 pip install boto
 pip install boto3
 ansible-galaxy collection install amazon.aws
@@ -94,7 +94,7 @@ Do this each time to run ansible commands or playbooks
 to set up the environment:
 
 ```
-cd comanage-registry-training-deployment
+cd comanage-registry-training-ansible
 source bin/activate
 
 export ANSIBLE_CONFIG=`pwd`/ansible.cfg
@@ -272,7 +272,7 @@ trainee is expected to create a few secrets.
 Once successfully deployed, COmanage Registry is available at the URL
 
 ```
-https://node11.comanage.incommon.training
+https://node1.comanage.incommon.training
 ```
 
 for node 1, and
@@ -306,7 +306,7 @@ used by ansible, it might help to start with a fresh agent when you begin your
 work for the say:
 
 ```
-cd comanage-registry-training-deployment
+cd comanage-registry-training-ansible
 rm ./ssh_mux_*
 kill $SSH_AGENT_PID
 unset SSH_AUTH_SOCK

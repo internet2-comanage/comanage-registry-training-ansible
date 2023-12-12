@@ -30,31 +30,31 @@
       register: training_node_sg
 
     - name: Provision COmanage training nodes
-      ec2:
+      ec2_instance:
         key_name: "{{ training_node_ssh_key_name }}"
-        group_id: "{{ training_node_sg.group_id }}"
+        security_group: "{{ training_node_sg.group_id }}"
         instance_type: "{{ training_node_instance_type }}"
-        image: "{{ training_node_ami_id }}"
+        image_id: "{{ training_node_ami_id }}"
         region: "{{ comanage_training_region }}"
-        assign_public_ip: no
+        network:
+          assign_public_ip: false
         instance_initiated_shutdown_behavior: stop
-        monitoring: no
+        detailed_monitoring: false
         # We only provision into one subnet since we do not need high
         # availability for training.
         vpc_subnet_id: "{{ private_subnet_id_by_az | dictsort | first | last }}"
         volumes:
           - device_name: "{{ training_node_device_name }}"
-            volume_type: "{{ training_node_volume_type }}"
-            volume_size: "{{ training_node_volume_size }}"
-            delete_on_termination: yes
-        instance_tags:
+            ebs:
+              volume_type: "{{ training_node_volume_type }}"
+              volume_size: "{{ training_node_volume_size }}"
+              delete_on_termination: yes
+        tags:
             Name: "comanage-training-node-{{ item }}"
             private_fqdn: "node{{ item }}-private.{{ r53_dns_domain }}"
             public_fqdn: "node{{ item }}.{{ r53_dns_domain }}"
             comanage_training: True
             role: comanage_registry
-        count_tag:
-            Name: "comanage-training-node-{{ item }}"
         exact_count: 1
         wait: true
       register: training_nodes
@@ -62,7 +62,7 @@
 
     - name: Build Ansible inventory host group of training node hosts
       add_host:
-        name: "{{ item.tagged_instances[0].private_ip }}"
+        name: "{{ item.instances[0].private_ip_address }}"
         groups: ssh_training_node_hosts
       loop: "{{ training_nodes.results }}"
 
@@ -70,8 +70,8 @@
       route53:
         state: present
         zone: "{{ r53_hosted_zone }}"
-        record: "{{ item.tagged_instances[0].tags.private_fqdn }}"
-        value: "{{ item.tagged_instances[0].private_ip }}"
+        record: "{{ item.instances[0].tags.private_fqdn }}"
+        value: "{{ item.instances[0].private_ip_address }}"
         type: A
         ttl: 30
         overwrite: yes
@@ -79,7 +79,7 @@
       loop: "{{ training_nodes.results }}"
 
     - name: Wait for SSH to come up on training node hosts
-      delegate_to: "{{ item.tagged_instances[0].private_ip }}"
+      delegate_to: "{{ item.instances[0].private_ip_address }}"
       wait_for_connection:
         timeout: 300
       register: training_nodes_ssh_connections
@@ -87,12 +87,12 @@
 
     - name: Create ALB target group for each training node host
       elb_target_group:
-        name: "{{ item.tagged_instances[0].tags.Name }}"
+        name: "{{ item.instances[0].tags.Name }}"
         protocol: http
         port: 80
         vpc_id: "{{ comanage_training_vpc.vpc.id }}"
         region: "{{ comanage_training_region }}"
-        health_check_path: /registry/
+        health_check_path: /
         health_check_interval: 15
         health_check_port: traffic-port
         health_check_protocol: http
@@ -100,10 +100,10 @@
         successful_response_codes: "200,301,302"
         unhealthy_threshold_count: 5
         targets:
-          - Id: "{{ item.tagged_instances[0].id }}"
+          - Id: "{{ item.instances[0].instance_id }}"
             Port: 80
         tags: 
-            Name: "{{ item.tagged_instances[0].tags.Name }}"
+            Name: "{{ item.instances[0].tags.Name }}"
         state: present
         wait: no
       register: training_nodes_target_groups
@@ -111,7 +111,7 @@
 
     - name: Create ALB target group for IdP node
       elb_target_group:
-        name: "{{ idp_node.tagged_instances[0].tags.Name }}"
+        name: "{{ idp_node.instances[0].tags.Name }}"
         protocol: http
         port: 8080
         vpc_id: "{{ comanage_training_vpc.vpc.id }}"
@@ -124,10 +124,10 @@
         successful_response_codes: "200"
         unhealthy_threshold_count: 5
         targets:
-          - Id: "{{ idp_node.tagged_instances[0].id }}"
+          - Id: "{{ idp_node.instances[0].instance_id }}"
             Port: 8080
         tags: 
-            Name: "{{ idp_node.tagged_instances[0].tags.Name }}"
+            Name: "{{ idp_node.instances[0].tags.Name }}"
         state: present
         wait: no
       register: idp_node_target_group
@@ -146,14 +146,14 @@
 
     - name: Construct rules for application load balancer - training  nodes
       set_fact:
-        alb_rules: "{{ alb_rules | default([]) | union( [{ 'Conditions': [{'Field': 'host-header', 'Values': [item.tagged_instances[0].tags.public_fqdn]}], 'Priority': my_idx + 1, 'Actions': [{'TargetGroupName': item.tagged_instances[0].tags.Name, 'Type': 'forward'}] }] ) }}"
+        alb_rules: "{{ alb_rules | default([]) | union( [{ 'Conditions': [{'Field': 'host-header', 'Values': [item.instances[0].tags.public_fqdn]}], 'Priority': my_idx + 1, 'Actions': [{'TargetGroupName': item.instances[0].tags.Name, 'Type': 'forward'}] }] ) }}"
       loop: "{{ training_nodes.results }}"
       loop_control:
         index_var: my_idx
 
     - name: Construct rules for application load balancer - idp node
       set_fact:
-        alb_rules: "{{ alb_rules | default([]) | union( [{ 'Conditions': [{'Field': 'host-header', 'Values': [idp_node.tagged_instances[0].tags.public_fqdn]}], 'Priority': '100', 'Actions': [{'TargetGroupName': idp_node.tagged_instances[0].tags.Name, 'Type': 'forward'}] }] ) }}"
+        alb_rules: "{{ alb_rules | default([]) | union( [{ 'Conditions': [{'Field': 'host-header', 'Values': [idp_node.instances[0].tags.public_fqdn]}], 'Priority': '100', 'Actions': [{'TargetGroupName': idp_node.instances[0].tags.Name, 'Type': 'forward'}] }] ) }}"
 
     - name: List application load balancer rules
       debug:
@@ -218,7 +218,7 @@
       route53:
         state: present
         zone: "{{ r53_hosted_zone }}"
-        record: "{{ idp_node.tagged_instances[0].tags.public_fqdn }}"
+        record: "{{ idp_node.instances[0].tags.public_fqdn }}"
         value: "{{ alb.dns_name }}"
         type: CNAME 
         ttl: 30
@@ -229,7 +229,7 @@
       route53:
         state: present
         zone: "{{ r53_hosted_zone }}"
-        record: "{{ item.tagged_instances[0].tags.public_fqdn }}"
+        record: "{{ item.instances[0].tags.public_fqdn }}"
         value: "{{ alb.dns_name }}"
         type: CNAME 
         ttl: 30

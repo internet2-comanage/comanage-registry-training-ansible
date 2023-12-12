@@ -85,7 +85,7 @@
       comment: COmanage Training User
       uid: 2000
       home: /home/training
-      password: "{{ comanage_training_password | string | password_hash('sha512', comanage_training_password_salt) }}"
+      password: "{{ comanage_training_password | string | password_hash('sha512') }}"
       shell: /bin/bash
       group: training
       append: yes

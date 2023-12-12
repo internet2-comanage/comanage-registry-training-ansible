@@ -21,7 +21,7 @@ services:
                 tag: "postgresql-{{.Name}}"
 
     match:
-        image: i2incommon/comanage-match:1.1.0-internet2-tap-1
+        image: i2incommon/comanage-match:1.1.1-20230726
         sysctls:
             - net.ipv4.tcp_keepalive_time=60
             - net.ipv4.tcp_keepalive_intvl=60
@@ -42,10 +42,11 @@ services:
             - COMANAGE_MATCH_DATABASE_USER=match_user
             - COMANAGE_MATCH_DATABASE_USER_PASSWORD_FILE=/run/secrets/comanage_match_database_user_password
             - COMANAGE_MATCH_EMAIL_TRANSPORT=Smtp
-            - COMANAGE_MATCH_EMAIL_HOST=tls://smtp.gmail.com
-            - COMANAGE_MATCH_EMAIL_PORT=465
+            - COMANAGE_MATCH_EMAIL_CLASS_NAME=Smtp
+            - COMANAGE_MATCH_EMAIL_HOST=smtp.gmail.com
+            - COMANAGE_MATCH_EMAIL_PORT=587
             - COMANAGE_MATCH_EMAIL_ACCOUNT=comanagetraining@gmail.com
-            - COMANAGE_MATCH_EMAIL_ACCOUNT_PASSWORD_FILE=/run/secrets/comanage_registry_email_account_password
+            - COMANAGE_MATCH_EMAIL_ACCOUNT_PASSWORD=uzpvcdtniaeqdnso
             - COMANAGE_MATCH_EMAIL_FROM_EMAIL=comanagetraining@gmail.com
             - COMANAGE_MATCH_EMAIL_FROM_NAME=Match
             - SHIBBOLETH_SP_ENCRYPT_CERT=/run/secrets/shibboleth_sp_encrypt_cert

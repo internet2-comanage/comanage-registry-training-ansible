@@ -23,46 +23,46 @@
 
     # For each public subnet, build a bastion host
     - name: Provision SSH bastion hosts
-      amazon.aws.ec2:
+      amazon.aws.ec2_instance:
         key_name: "{{ training_node_ssh_key_name }}"
-        group_id: "{{ bastion_ssh_security_group.group_id }}"
+        security_group: "{{ bastion_ssh_security_group.group_id }}"
         instance_type: "{{ ssh_bastion_instance_type }}"
-        image: "{{ ssh_bastion_ami_id }}"
+        image_id: "{{ ssh_bastion_ami_id }}"
         wait: true
         region: "{{ comanage_training_region }}"
-        assign_public_ip: yes
+        network:
+          assign_public_ip: true
+          private_ip: "{{ item.item.value.bastion_ip }}"
         instance_initiated_shutdown_behavior: stop
-        monitoring: no
+        detailed_monitoring: false
         vpc_subnet_id: "{{ item.subnet.id }}"
-        private_ip: "{{ item.item.value.bastion_ip }}"
         volumes:
           - device_name: "{{ ssh_bastion_device_name }}"
-            volume_type: "{{ ssh_bastion_volume_type }}"
-            volume_size: "{{ ssh_bastion_volume_size }}"
-            delete_on_termination: yes
-        instance_tags:
+            ebs:
+              volume_type: "{{ ssh_bastion_volume_type }}"
+              volume_size: "{{ ssh_bastion_volume_size }}"
+              delete_on_termination: yes
+        tags:
             Name: "comanage_training_{{ item.item.value.bastion_hostname }}"
             public_fqdn: "{{ item.item.value.bastion_hostname }}.{{ r53_dns_domain }}"
             private_fqdn: "{{ item.item.value.bastion_hostname }}.{{ r53_dns_domain }}"
             comanage_training: True
             role : bastion
-        count_tag:
-            Name: "comanage_training_{{ item.item.value.bastion_hostname }}"
         exact_count: 1
       register: bastion
       loop: "{{ subnet_public.results }}"
 
     - name: List EC2 instance ID information
       debug:
-        msg: "{{ item.tagged_instances[0].id }}"
+        msg: "{{ item.instances[0].instance_id }}"
       loop: "{{ bastion.results }}"
 
     - name: Create CNAME entries for bastion hosts
       community.aws.route53:
         state: present
         zone: "{{ r53_hosted_zone }}"
-        record: "{{ item.tagged_instances[0].tags.public_fqdn }}"
-        value: "{{ item.tagged_instances[0].public_dns_name }}"
+        record: "{{ item.instances[0].tags.public_fqdn }}"
+        value: "{{ item.instances[0].public_dns_name }}"
         type: CNAME
         ttl: 30
         overwrite: yes
@@ -71,7 +71,7 @@
 
     - name: Build Ansible inventory host group of bastions
       add_host:
-        name: "{{ item.tagged_instances[0].public_dns_name }}"
+        name: "{{ item.instances[0].public_dns_name }}"
         groups: ssh_bastion_hosts
       loop: "{{ bastion.results }}"
 
@@ -83,11 +83,11 @@
 
     - name: Build bastion_internal_ip from bastion host list
       set_fact:
-        bastion_internal_ip: "{{ bastion_internal_ip | default([]) + [item.tagged_instances[0].private_ip + '/32']}}"
+        bastion_internal_ip: "{{ bastion_internal_ip | default([]) + [item.instances[0].private_ip_address + '/32']}}"
       loop: "{{ bastion.results }}"
 
     - name: Wait for SSH to come up on SSH bastion hosts
-      delegate_to: "{{ item.tagged_instances[0].public_dns_name }}"
+      delegate_to: "{{ item.instances[0].public_dns_name }}"
       wait_for_connection:
         timeout: 300
       register: bastion_ssh_connections
@@ -115,6 +115,26 @@
         regexp: "^prepend domain-search"
         line: "prepend domain-search \"{{ r53_dns_domain }}\";"
       register: bastion_domain_config
+
+    - name: Configure systemd-resolved service
+      blockinfile:
+        path: /etc/systemd/resolved.conf
+        block: |
+          Domains={{ r53_dns_domain }}
+          LLMNR=no
+        backup: yes
+
+    - name: Configure Name Service Switch
+      lineinfile:
+        path: /etc/nsswitch.conf
+        regexp: "^hosts:"
+        line: "hosts:         files resove dns"
+
+    - name: Restart systemd-resolved service
+      systemd:
+        state: restarted
+        name: systemd-resolved
+
 
     - name: Reboot bastion host
       reboot:

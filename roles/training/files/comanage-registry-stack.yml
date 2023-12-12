@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
     database:
-        image: mariadb:10.4.28
+        image: mariadb:10.5
         volumes:
             - /srv/docker/var/lib/mysql:/var/lib/mysql
         environment:
@@ -21,7 +21,7 @@ services:
                 tag: "mariadb-{{.Name}}"
     
     campusdatabase:
-        image: mariadb:10.4.28
+        image: mariadb:10.5
         volumes:
             - /srv/docker/var/lib/campussql:/var/lib/mysql
         environment:
@@ -40,7 +40,7 @@ services:
                 tag: "mariadb-{{.Name}}"
 
     registry:
-        image: i2incommon/comanage-registry:4.1.1-20230202
+        image: i2incommon/comanage-registry:4.2.1-20230725
         volumes:
             - /srv/docker/srv/comanage-registry/local:/srv/comanage-registry/local
             - /srv/docker/etc/shibboleth/shibboleth2.xml:/etc/shibboleth/shibboleth2.xml
@@ -85,7 +85,7 @@ services:
                 tag: "registry_{{.Name}}"
 
     cron:
-        image: i2incommon/comanage-registry-cron:4.1.1-20230202
+        image: i2incommon/comanage-registry-cron:4.2.1-20230725
         volumes:
             - /srv/docker/srv/comanage-registry/local:/srv/comanage-registry/local
         environment:
@@ -99,7 +99,7 @@ services:
                 tag: "cron_{{.Name}}"
 
     ldap:
-        image: sphericalcowgroup/comanage-registry-slapd:8
+        image: sphericalcowgroup/comanage-registry-slapd:20231011
         command: ["slapd", "-d", "256", "-h", "ldapi:/// ldap:///", "-u", "openldap", "-g", "openldap"]
         volumes:
             - /srv/docker/var/lib/ldap:/var/lib/ldap

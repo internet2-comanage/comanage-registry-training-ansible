@@ -36,7 +36,7 @@ services:
                 tag: "shibboleth-idp_{{.Name}}"
 
     ldap:
-        image: sphericalcowgroup/comanage-registry-slapd:8
+        image: sphericalcowgroup/comanage-registry-slapd:20231011
         command: ["slapd", "-d", "256", "-h", "ldapi:/// ldap:///", "-u", "openldap", "-g", "openldap"]
         volumes:
             - /srv/docker/var/lib/ldap:/var/lib/ldap

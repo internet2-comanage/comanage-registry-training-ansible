@@ -22,7 +22,7 @@
 
   - name: Add Docker CE repository
     apt_repository:
-      repo: deb [arch=amd64] https://download.docker.com/linux/debian bullseye stable
+      repo: deb [arch=amd64] https://download.docker.com/linux/debian bookworm stable
 
   - name: Install Docker
     apt:
@@ -70,11 +70,10 @@
       name: python3-pip
       update_cache: no
 
-  - name: Install Python3 docker module
-    pip:
-      executable: /usr/bin/pip3
-      name: docker
-      state: present
+  - name: Install python3 docker module
+    apt:
+      name: python3-docker
+      update_cache: no
 
   - name: Initialize single node swarm
     community.docker.docker_swarm:

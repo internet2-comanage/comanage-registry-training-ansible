@@ -26,53 +26,53 @@
       register: idp_node_sg
 
     - name: Provision COmanage IdP node
-      amazon.aws.ec2:
+      amazon.aws.ec2_instance:
         key_name: "{{ training_node_ssh_key_name }}"
-        group_id: "{{ idp_node_sg.group_id }}"
+        security_group: "{{ idp_node_sg.group_id }}"
         instance_type: "{{ idp_node_instance_type }}"
-        image: "{{ idp_node_ami_id }}"
+        image_id: "{{ idp_node_ami_id }}"
         region: "{{ comanage_training_region }}"
-        assign_public_ip: no
+        network:
+          assign_public_ip: false
         instance_initiated_shutdown_behavior: stop
-        monitoring: no
+        detailed_monitoring: false
         # We only provision into one subnet since we do not need high
         # availability for training.
         vpc_subnet_id: "{{ private_subnet_id_by_az | dictsort | first | last }}"
         volumes:
           - device_name: "{{ idp_node_device_name }}"
-            volume_type: "{{ idp_node_volume_type }}"
-            volume_size: "{{ idp_node_volume_size }}"
-            delete_on_termination: yes
-        instance_tags:
+            ebs:
+              volume_type: "{{ idp_node_volume_type }}"
+              volume_size: "{{ idp_node_volume_size }}"
+              delete_on_termination: yes
+        tags:
             Name: "comanage-idp-node"
             private_fqdn: "login-private.{{ r53_dns_domain }}"
             public_fqdn: "login.{{ r53_dns_domain }}"
             comanage_training: True
             role: idp
-        count_tag:
-            Name: "comanage-idp-node"
         exact_count: 1
         wait: true
       register: idp_node
 
     - name: Build Ansible inventory host group of IdP node
       add_host:
-        name: "{{ idp_node.tagged_instances[0].private_ip }}"
+        name: "{{ idp_node.instances[0].private_ip_address }}"
         groups: ssh_idp_node_host
 
     - name: Create A record entry for IdP node private interface
       community.aws.route53:
         state: present
         zone: "{{ r53_hosted_zone }}"
-        record: "{{ idp_node.tagged_instances[0].tags.private_fqdn }}"
-        value: "{{ idp_node.tagged_instances[0].private_ip }}"
+        record: "{{ idp_node.instances[0].tags.private_fqdn }}"
+        value: "{{ idp_node.instances[0].private_ip_address }}"
         type: A
         ttl: 30
         overwrite: yes
         wait: no
 
     - name: Wait for SSH to come up on IdP node
-      delegate_to: "{{ idp_node.tagged_instances[0].private_ip }}"
+      delegate_to: "{{ idp_node.instances[0].private_ip_address }}"
       wait_for_connection:
         timeout: 300
       register: idp_node_ssh_connection
