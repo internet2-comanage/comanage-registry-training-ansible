@@ -21,7 +21,7 @@ services:
                 tag: "postgresql-{{.Name}}"
 
     match:
-        image: i2incommon/comanage-match:1.1.1-20230726
+        image: i2incommon/comanage-match:1.2.1-20231211
         sysctls:
             - net.ipv4.tcp_keepalive_time=60
             - net.ipv4.tcp_keepalive_intvl=60
